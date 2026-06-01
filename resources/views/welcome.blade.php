@@ -92,9 +92,101 @@
             .cyan-glow {
                 box-shadow: 0 0 32px rgba(34, 211, 238, 0.18), 0 0 80px rgba(37, 99, 235, 0.12);
             }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(28px);
+                transition: opacity 900ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: opacity, transform;
+            }
+
+            .reveal.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .premium-hover {
+                transition: transform 320ms ease, border-color 320ms ease, box-shadow 320ms ease, background-color 320ms ease, color 320ms ease;
+            }
+
+            .premium-hover:hover {
+                transform: translateY(-4px);
+                border-color: rgba(103, 232, 249, 0.45);
+                box-shadow: 0 0 34px rgba(34, 211, 238, 0.16), 0 18px 44px rgba(0, 0, 0, 0.28);
+            }
+
+            .scroll-progress {
+                position: fixed;
+                top: 16vh;
+                right: 18px;
+                z-index: 60;
+                width: 3px;
+                height: 68vh;
+                border-radius: 999px;
+                background: rgba(125, 211, 252, 0.12);
+                box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.12);
+                pointer-events: none;
+            }
+
+            .scroll-progress__bar {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 0%;
+                border-radius: inherit;
+                background: linear-gradient(to bottom, #67e8f9, #3b82f6);
+                box-shadow: 0 0 18px rgba(34, 211, 238, 0.82), 0 0 34px rgba(59, 130, 246, 0.45);
+            }
+
+            .scroll-progress__dot {
+                position: absolute;
+                left: 50%;
+                top: 0%;
+                width: 12px;
+                height: 12px;
+                border-radius: 999px;
+                background: #a5f3fc;
+                box-shadow: 0 0 18px rgba(34, 211, 238, 0.95), 0 0 38px rgba(59, 130, 246, 0.7);
+                transform: translate(-50%, -50%);
+            }
+
+            @media (max-width: 768px) {
+                .scroll-progress {
+                    right: 8px;
+                    top: 24vh;
+                    width: 2px;
+                    height: 48vh;
+                    opacity: 0.55;
+                }
+
+                .scroll-progress__dot {
+                    width: 9px;
+                    height: 9px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+
+                .reveal,
+                .premium-hover,
+                .premium-hover:hover {
+                    opacity: 1;
+                    transform: none;
+                    transition: none;
+                }
+            }
         </style>
     </head>
     <body class="font-sans antialiased">
+        <div class="scroll-progress" aria-hidden="true">
+            <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+            <div class="scroll-progress__dot" id="scrollProgressDot"></div>
+        </div>
+
         <div class="min-h-screen overflow-hidden bg-[#020617] text-slate-100">
             <div class="pointer-events-none fixed inset-0 -z-10">
                 <div class="absolute inset-0 bg-[linear-gradient(rgba(14,165,233,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(14,165,233,0.05)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
@@ -355,5 +447,99 @@
                 &copy; 2026 Code Zorex. All rights reserved.
             </footer>
         </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const progressBar = document.getElementById('scrollProgressBar');
+                const progressDot = document.getElementById('scrollProgressDot');
+
+                const revealSelectors = [
+                    'main > section:first-child > div:first-child',
+                    'main > section:first-child > div:last-child',
+                    '#about',
+                    '#experience',
+                    '#skills article',
+                    '#services article',
+                    '#projects article',
+                    '#contact',
+                    '#contact a',
+                ];
+
+                const hoverSelectors = [
+                    'header a',
+                    'main a',
+                    'article',
+                    '.glass-panel',
+                    '#contact a',
+                    '#skills article',
+                    '#services article',
+                    '#projects article',
+                ];
+
+                document.querySelectorAll(revealSelectors.join(',')).forEach((item) => {
+                    item.classList.add('reveal');
+                });
+
+                document.querySelectorAll(hoverSelectors.join(',')).forEach((item) => {
+                    item.classList.add('premium-hover');
+                });
+
+                document.querySelectorAll('a[href^="#"]').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const targetId = link.getAttribute('href');
+                        const target = targetId && targetId.length > 1 ? document.querySelector(targetId) : null;
+
+                        if (!target) {
+                            return;
+                        }
+
+                        event.preventDefault();
+                        target.scrollIntoView({
+                            behavior: reduceMotion ? 'auto' : 'smooth',
+                            block: 'start',
+                        });
+                    });
+                });
+
+                const revealItems = document.querySelectorAll('.reveal');
+
+                if ('IntersectionObserver' in window && !reduceMotion) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.12,
+                        rootMargin: '0px 0px -8% 0px',
+                    });
+
+                    revealItems.forEach((item) => observer.observe(item));
+                } else {
+                    revealItems.forEach((item) => item.classList.add('is-visible'));
+                }
+
+                const updateScrollProgress = () => {
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                    const progress = Math.min(Math.max((scrollTop / maxScroll) * 100, 0), 100);
+
+                    if (progressBar) {
+                        progressBar.style.height = `${progress}%`;
+                    }
+
+                    if (progressDot) {
+                        progressDot.style.top = `${progress}%`;
+                    }
+                };
+
+                updateScrollProgress();
+                window.addEventListener('scroll', updateScrollProgress, { passive: true });
+                window.addEventListener('resize', updateScrollProgress);
+            });
+        </script>
     </body>
 </html>
