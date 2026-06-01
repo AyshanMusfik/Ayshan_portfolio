@@ -93,6 +93,97 @@
                 box-shadow: 0 0 32px rgba(34, 211, 238, 0.18), 0 0 80px rgba(37, 99, 235, 0.12);
             }
 
+            .skill-reel {
+                position: relative;
+                height: 29rem;
+                overflow: hidden;
+                border-radius: 1.5rem;
+                -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+                mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+            }
+
+            .skill-reel::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                pointer-events: none;
+                background:
+                    radial-gradient(circle at 68% 42%, rgba(34, 211, 238, 0.2), transparent 36%),
+                    linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.18), transparent);
+                filter: blur(10px);
+            }
+
+            .skill-reel-track {
+                position: relative;
+                z-index: 2;
+                display: grid;
+                gap: 0.8rem;
+                width: min(32rem, 94%);
+                margin-inline: auto;
+                padding-block: 1rem;
+                animation: skill-stack-scroll 26s linear infinite;
+                will-change: transform;
+            }
+
+            .skill-reel:hover .skill-reel-track {
+                animation-play-state: paused;
+            }
+
+            .skill-reel-card {
+                display: flex;
+                min-height: 4.85rem;
+                align-items: center;
+                gap: 1rem;
+                border: 1px solid rgba(125, 211, 252, 0.18);
+                border-radius: 1rem;
+                background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(8, 13, 27, 0.72));
+                box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34), 0 0 28px rgba(34, 211, 238, 0.08);
+                padding: 1rem;
+                transform: rotate(-2deg);
+                transition: transform 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+                backdrop-filter: blur(18px);
+            }
+
+            .skill-reel-card:nth-child(2n) {
+                margin-left: 0.65rem;
+                transform: rotate(2deg);
+            }
+
+            .skill-reel-card:nth-child(3n) {
+                margin-left: -0.45rem;
+                transform: rotate(-1deg);
+            }
+
+            .skill-reel-card:hover {
+                border-color: rgba(103, 232, 249, 0.55);
+                box-shadow: 0 0 34px rgba(34, 211, 238, 0.2), 0 20px 52px rgba(0, 0, 0, 0.36);
+                transform: translateY(-5px) scale(1.035) rotate(0deg);
+            }
+
+            .skill-reel-icon {
+                display: grid;
+                width: 3.25rem;
+                height: 3.25rem;
+                flex: none;
+                place-items: center;
+                border-radius: 0.85rem;
+                background: rgba(34, 211, 238, 0.1);
+                box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.08), 0 0 22px rgba(34, 211, 238, 0.12);
+                color: #a5f3fc;
+                font-weight: 900;
+            }
+
+            @keyframes skill-stack-scroll {
+                from {
+                    transform: translateY(0);
+                }
+
+                to {
+                    transform: translateY(-50%);
+                }
+            }
+
             .reveal {
                 opacity: 0;
                 transform: translateY(28px);
@@ -164,6 +255,23 @@
                     width: 9px;
                     height: 9px;
                 }
+
+                .skill-reel {
+                    height: 25rem;
+                }
+
+                .skill-reel-track {
+                    width: 100%;
+                    margin-right: 0;
+                    animation-duration: 36s;
+                }
+
+                .skill-reel-card,
+                .skill-reel-card:nth-child(2n),
+                .skill-reel-card:nth-child(3n) {
+                    margin-left: 0;
+                    transform: none;
+                }
             }
 
             @media (prefers-reduced-motion: reduce) {
@@ -177,6 +285,10 @@
                     opacity: 1;
                     transform: none;
                     transition: none;
+                }
+
+                .skill-reel-track {
+                    animation: none;
                 }
             }
         </style>
@@ -351,22 +463,42 @@
                 </section>
 
                 <section id="skills" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-                    <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                        <div>
-                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Tech Stack</p>
-                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Tools behind the work</h2>
-                        </div>
-                        <p class="max-w-xl text-sm leading-6 text-slate-400">A focused toolkit for modern Laravel applications, responsive interfaces, and production-ready business systems.</p>
-                    </div>
+                    <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+                        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">TECH STACK</p>
+                            <h2 class="mt-4 text-4xl font-extrabold leading-tight text-white sm:text-5xl">Software Skills</h2>
+                            <p class="mt-5 max-w-xl text-base leading-7 text-slate-400">
+                                A focused toolkit for building modern web applications, responsive interfaces, and business systems.
+                            </p>
 
-                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        @foreach ($techStack as $tool)
-                            <article class="glass-panel rounded-xl p-5 transition hover:-translate-y-1 hover:border-cyan-200/35">
-                                <div class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-cyan-300/10 text-sm font-extrabold text-cyan-200">{{ substr($tool, 0, 2) }}</div>
-                                <h3 class="text-lg font-bold text-white">{{ $tool }}</h3>
-                                <p class="mt-2 text-sm text-slate-400">Production-ready development</p>
-                            </article>
-                        @endforeach
+                            <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
+                                @foreach ($techStack as $tool)
+                                    <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/45 hover:bg-cyan-300/10 hover:text-cyan-100">
+                                        {{ $tool }}
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div class="glass-panel cyan-glow rounded-2xl p-5 sm:p-7">
+                            <div class="skill-reel">
+                                <div class="skill-reel-track">
+                                    @for ($i = 0; $i < 2; $i++)
+                                        @foreach ($techStack as $tool)
+                                            <article class="skill-reel-card">
+                                                <div class="skill-reel-icon">
+                                                    {{ $tool === 'JavaScript' ? 'JS' : ($tool === 'Tailwind CSS' ? 'TW' : substr($tool, 0, 2)) }}
+                                                </div>
+                                                <div>
+                                                    <h3 class="text-lg font-extrabold text-white">{{ $tool }}</h3>
+                                                    <p class="mt-1 text-xs font-bold uppercase tracking-widest text-cyan-200">Developer Tool</p>
+                                                </div>
+                                            </article>
+                                        @endforeach
+                                    @endfor
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
