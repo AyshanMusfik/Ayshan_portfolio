@@ -1,0 +1,328 @@
+@php
+    $navLinks = ['About', 'Experience', 'Skills', 'Services', 'Projects', 'Contact'];
+    $techStack = ['Laravel', 'Livewire', 'PHP', 'Tailwind CSS', 'JavaScript', 'MySQL', 'GitHub', 'Figma'];
+    $stats = [
+        ['value' => '10+', 'label' => 'Projects Completed'],
+        ['value' => '3+', 'label' => 'Business Systems'],
+        ['value' => '1', 'label' => 'Startup Founded'],
+        ['value' => '2026', 'label' => 'Active Developer'],
+    ];
+    $services = [
+        ['title' => 'Web Development', 'copy' => 'Modern, fast, responsive websites and full-stack Laravel applications.'],
+        ['title' => 'UI/UX Design', 'copy' => 'Clean, premium interfaces designed for clarity, trust, and conversion.'],
+        ['title' => 'Business Systems', 'copy' => 'Custom dashboards, portals, automations, and workflow tools.'],
+        ['title' => 'Digital Solutions', 'copy' => 'End-to-end digital products for brands, founders, and growing businesses.'],
+    ];
+    $projects = [
+        [
+            'title' => 'JR Marketing POS System',
+            'type' => 'Business POS System',
+            'tech' => ['Laravel', 'Livewire', 'MySQL'],
+            'description' => 'A business management and POS system designed for handling products, sales, stock, and daily operations.',
+        ],
+        [
+            'title' => 'Food Delivery Platform',
+            'type' => 'Food Ordering Web App',
+            'tech' => ['Laravel', 'Tailwind CSS', 'MySQL'],
+            'description' => 'A modern food delivery web application concept with user ordering flow, admin management, and responsive UI.',
+        ],
+        [
+            'title' => 'HHMA Sri Lanka Website',
+            'type' => 'Organization Website',
+            'tech' => ['Laravel', 'Livewire', 'Tailwind CSS'],
+            'description' => 'A modern website project focused on responsive design, clean sections, and smooth user experience.',
+        ],
+        [
+            'title' => 'Velvet Vogue E-commerce',
+            'type' => 'Clothing Store Website',
+            'tech' => ['HTML', 'CSS', 'JavaScript'],
+            'description' => 'A clothing store e-commerce website with product listing, cart flow, and user-friendly layout.',
+        ],
+    ];
+    $experience = [
+        ['year' => '2024', 'title' => 'Started HND in Software Engineering'],
+        ['year' => '2025', 'title' => 'Founded Code Zorex'],
+        ['year' => '2025', 'title' => 'Started Real-world Client Projects'],
+        ['year' => '2026', 'title' => 'Full-stack Development Focus'],
+    ];
+    $contacts = [
+        ['label' => 'Email', 'value' => 'ayshanmusfik@gmail.com', 'url' => 'mailto:ayshanmusfik@gmail.com'],
+        ['label' => 'LinkedIn', 'value' => 'linkedin.com/in/ayshan-musfik-876b78296', 'url' => 'https://linkedin.com/in/ayshan-musfik-876b78296'],
+        ['label' => 'GitHub', 'value' => 'github.com/AyshanMusfik', 'url' => 'https://github.com/AyshanMusfik'],
+        ['label' => 'WhatsApp', 'value' => '+94 75 999 2494', 'url' => 'https://wa.me/94759992494'],
+    ];
+@endphp
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Ayshan Musfik, Founder at Code Zorex and Full-stack Developer.">
+        <title>Ayshan Musfik | Code Zorex</title>
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        },
+                    },
+                },
+            }
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            body {
+                background: #020617;
+                color: #e5eefb;
+            }
+
+            .glass-panel {
+                background: linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(8, 13, 27, 0.62));
+                border: 1px solid rgba(125, 211, 252, 0.16);
+                box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+                backdrop-filter: blur(18px);
+            }
+
+            .cyan-glow {
+                box-shadow: 0 0 32px rgba(34, 211, 238, 0.18), 0 0 80px rgba(37, 99, 235, 0.12);
+            }
+        </style>
+    </head>
+    <body class="font-sans antialiased">
+        <div class="min-h-screen overflow-hidden bg-[#020617] text-slate-100">
+            <div class="pointer-events-none fixed inset-0 -z-10">
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(14,165,233,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(14,165,233,0.05)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
+                <div class="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-cyan-500/10 via-blue-500/5 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-80 bg-gradient-to-t from-blue-950/45 via-transparent to-transparent"></div>
+            </div>
+
+            <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#020617]/80 backdrop-blur-2xl">
+                <input id="mobile-menu" type="checkbox" class="peer hidden">
+                <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+                    <a href="#home" class="group inline-flex items-center gap-3">
+                        <span class="grid h-10 w-10 place-items-center rounded-lg border border-cyan-300/30 bg-cyan-300/10 font-extrabold text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.22)] transition group-hover:border-cyan-200/70">AM</span>
+                        <span class="text-base font-bold text-white">Ayshan Musfik</span>
+                    </a>
+
+                    <div class="hidden items-center gap-1 md:flex">
+                        @foreach ($navLinks as $link)
+                            <a href="#{{ strtolower($link) }}" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-cyan-200">{{ $link }}</a>
+                        @endforeach
+                    </div>
+
+                    <a href="#contact" class="hidden rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/70 hover:bg-cyan-300/15 md:inline-flex">
+                        Let's Work Together
+                    </a>
+
+                    <label for="mobile-menu" class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-white/10 bg-white/5 text-slate-100 md:hidden">
+                        <span class="h-0.5 w-5 bg-current shadow-[0_7px_0_currentColor,0_-7px_0_currentColor]"></span>
+                    </label>
+                </nav>
+
+                <div class="hidden border-t border-white/10 bg-[#020617]/96 px-5 py-4 peer-checked:block md:hidden">
+                    <div class="mx-auto grid max-w-7xl gap-2">
+                        @foreach ($navLinks as $link)
+                            <a href="#{{ strtolower($link) }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-cyan-200">{{ $link }}</a>
+                        @endforeach
+                    </div>
+                </div>
+            </header>
+
+            <main id="home">
+                <section class="mx-auto grid min-h-screen max-w-7xl items-center gap-14 px-5 pb-20 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pt-28">
+                    <div class="max-w-3xl">
+                        <div class="mb-6 inline-flex items-center gap-3 rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-sm font-semibold text-cyan-100">
+                            <span class="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.9)]"></span>
+                            Founder at Code Zorex
+                        </div>
+
+                        <h1 class="text-5xl font-black leading-[1.02] text-white sm:text-6xl lg:text-7xl">
+                            Ayshan Musfik
+                        </h1>
+                        <p class="mt-5 max-w-2xl text-xl font-semibold text-cyan-100 sm:text-2xl">
+                            Founder at Code Zorex | Full-stack Developer
+                        </p>
+                        <p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+                            Building modern websites, business systems, and digital solutions using Laravel, Livewire, and UI/UX principles.
+                        </p>
+
+                        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+                            <a href="#projects" class="rounded-lg bg-cyan-300 px-6 py-3 text-center text-sm font-bold text-slate-950 shadow-[0_0_36px_rgba(34,211,238,0.28)] transition hover:-translate-y-0.5 hover:bg-cyan-200">
+                                View Projects
+                            </a>
+                            <a href="#contact" class="rounded-lg border border-white/15 bg-white/10 px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-cyan-200/60 hover:bg-white/15">
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="glass-panel cyan-glow relative rounded-2xl p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-200/35 sm:p-7">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-5">
+                                <div>
+                                    <p class="text-sm font-semibold text-cyan-200">Code Zorex</p>
+                                    <p class="mt-1 text-xs text-slate-400">Digital products and systems</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="h-3 w-3 rounded-full bg-cyan-300/80"></span>
+                                    <span class="h-3 w-3 rounded-full bg-blue-400/80"></span>
+                                    <span class="h-3 w-3 rounded-full bg-slate-500/80"></span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 rounded-xl border border-white/10 bg-[#050b18]/80 p-4 font-mono text-sm text-slate-300">
+                                <p><span class="text-cyan-300">const</span> founder = <span class="text-blue-200">'Ayshan Musfik'</span>;</p>
+                                <p class="mt-3"><span class="text-cyan-300">stack</span>.build([<span class="text-blue-200">'Laravel'</span>, <span class="text-blue-200">'Livewire'</span>]);</p>
+                                <p class="mt-3"><span class="text-cyan-300">ship</span>(<span class="text-blue-200">'business systems'</span>);</p>
+                            </div>
+
+                            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+                                @foreach ($stats as $stat)
+                                    <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                                        <p class="text-2xl font-extrabold text-white">{{ $stat['value'] }}</p>
+                                        <p class="mt-1 text-xs text-slate-400">{{ $stat['label'] }}</p>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="about" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+                    <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+                        <div>
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">About</p>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Developer thinking with founder ownership.</h2>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                            <p class="text-lg leading-8 text-slate-300">
+                                I am Ayshan Musfik, Founder of Code Zorex and a Full-stack Developer focused on building modern websites, business systems, and digital solutions. My work combines clean UI/UX design with scalable backend development using Laravel, Livewire, JavaScript, and MySQL.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="experience" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+                    <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <div>
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Experience Timeline</p>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Professional growth path</h2>
+                        </div>
+                        <p class="max-w-xl text-sm leading-6 text-slate-400">A recruiter-friendly snapshot of education, startup building, client work, and full-stack development focus.</p>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                        @foreach ($experience as $item)
+                            <article class="glass-panel rounded-xl p-5 transition hover:-translate-y-1 hover:border-cyan-200/35">
+                                <div class="mb-5 inline-flex rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-sm font-extrabold text-cyan-200">{{ $item['year'] }}</div>
+                                <h3 class="text-lg font-bold text-white">{{ $item['title'] }}</h3>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+
+                <section id="skills" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+                    <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <div>
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Tech Stack</p>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Tools behind the work</h2>
+                        </div>
+                        <p class="max-w-xl text-sm leading-6 text-slate-400">A focused toolkit for modern Laravel applications, responsive interfaces, and production-ready business systems.</p>
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        @foreach ($techStack as $tool)
+                            <article class="glass-panel rounded-xl p-5 transition hover:-translate-y-1 hover:border-cyan-200/35">
+                                <div class="mb-5 grid h-11 w-11 place-items-center rounded-lg bg-cyan-300/10 text-sm font-extrabold text-cyan-200">{{ substr($tool, 0, 2) }}</div>
+                                <h3 class="text-lg font-bold text-white">{{ $tool }}</h3>
+                                <p class="mt-2 text-sm text-slate-400">Production-ready development</p>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+
+                <section id="services" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+                    <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Code Zorex Services</p>
+                    <h2 class="mt-4 max-w-3xl text-3xl font-extrabold text-white sm:text-4xl">Digital services for founders, teams, and growing businesses.</h2>
+
+                    <div class="mt-10 grid gap-5 md:grid-cols-2">
+                        @foreach ($services as $service)
+                            <article class="glass-panel rounded-2xl p-6 transition hover:-translate-y-1 hover:border-cyan-200/35">
+                                <h3 class="text-xl font-bold text-white">{{ $service['title'] }}</h3>
+                                <p class="mt-4 leading-7 text-slate-400">{{ $service['copy'] }}</p>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+
+                <section id="projects" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+                    <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <div>
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Featured Projects</p>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Ready for future project screenshots.</h2>
+                        </div>
+                        <a href="#contact" class="rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/60 hover:text-cyan-100">Discuss a Build</a>
+                    </div>
+
+                    <div class="grid gap-6 md:grid-cols-2">
+                        @foreach ($projects as $project)
+                            <article class="group glass-panel overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-cyan-200/35">
+                                <div class="aspect-[16/10] border-b border-white/10 bg-[linear-gradient(135deg,rgba(8,47,73,0.9),rgba(15,23,42,0.7)),linear-gradient(90deg,rgba(34,211,238,0.18)_1px,transparent_1px),linear-gradient(rgba(34,211,238,0.14)_1px,transparent_1px)] bg-[size:auto,24px_24px,24px_24px] p-5">
+                                    <div class="flex h-full flex-col justify-between rounded-xl border border-cyan-200/20 bg-slate-950/45 p-4 transition group-hover:border-cyan-200/45">
+                                        <div class="flex items-center justify-between gap-4">
+                                            <span class="rounded-lg bg-cyan-300/10 px-3 py-2 text-xs font-bold uppercase tracking-widest text-cyan-200">{{ $project['type'] }}</span>
+                                            <span class="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/10 text-xs font-black text-cyan-100">{{ substr($project['title'], 0, 2) }}</span>
+                                        </div>
+                                        <div>
+                                            <p class="text-2xl font-black text-white">{{ $project['title'] }}</p>
+                                            <div class="mt-4 flex flex-wrap gap-2">
+                                                @foreach ($project['tech'] as $tech)
+                                                    <span class="rounded-md border border-white/10 bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-300">{{ $tech }}</span>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">{{ $project['type'] }}</p>
+                                    <h3 class="mt-3 text-xl font-bold text-white">{{ $project['title'] }}</h3>
+                                    <p class="mt-3 leading-7 text-slate-400">{{ $project['description'] }}</p>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+
+                <section id="contact" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+                    <div class="glass-panel rounded-2xl p-6 sm:p-10">
+                        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+                            <div>
+                                <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Contact</p>
+                                <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Let's build something sharp and useful.</h2>
+                                <p class="mt-5 leading-8 text-slate-300">Reach out for Laravel websites, business systems, UI/UX design, or long-term digital product support through Code Zorex.</p>
+                            </div>
+                            <div class="grid gap-4">
+                                @foreach ($contacts as $contact)
+                                    <a href="{{ $contact['url'] }}" target="{{ str_starts_with($contact['url'], 'mailto:') ? '_self' : '_blank' }}" rel="noreferrer" class="rounded-xl border border-white/10 bg-white/5 p-5 transition hover:border-cyan-200/50 hover:bg-white/10">
+                                        <span class="text-sm font-semibold text-slate-400">{{ $contact['label'] }}</span>
+                                        <span class="mt-1 block break-words font-bold text-white">{{ $contact['value'] }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500 lg:px-8">
+                &copy; 2026 Code Zorex. All rights reserved.
+            </footer>
+        </div>
+    </body>
+</html>
