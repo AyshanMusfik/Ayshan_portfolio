@@ -195,15 +195,46 @@
                 </section>
 
                 <section id="about" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-                    <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-                        <div>
-                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">About</p>
-                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Developer thinking with founder ownership.</h2>
+                    <div class="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+                        <div class="glass-panel cyan-glow mx-auto w-full max-w-sm rounded-2xl p-6 text-center transition hover:-translate-y-1 hover:border-cyan-200/35">
+                            <div class="mx-auto h-52 w-52 overflow-hidden rounded-full border-2 border-cyan-300/40 bg-cyan-300/10 shadow-[0_0_42px_rgba(34,211,238,0.22)] sm:h-60 sm:w-60">
+                                <img
+                                    src="{{ asset('images/ayshan-musfik-profile.jpeg') }}"
+                                    alt="Ayshan Musfik"
+                                    class="h-full w-full object-cover object-[50%_28%]"
+                                >
+                            </div>
+                            <div class="mt-5 rounded-xl border border-white/10 bg-white/5 p-4">
+                                <p class="text-sm font-bold text-white">Ayshan Musfik</p>
+                                <p class="mt-1 text-xs font-semibold text-cyan-200">Founder at Code Zorex | Full-stack Developer</p>
+                            </div>
                         </div>
+
                         <div class="glass-panel rounded-2xl p-6 sm:p-8">
-                            <p class="text-lg leading-8 text-slate-300">
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">About Me</p>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Developer thinking with founder ownership.</h2>
+                            <p class="mt-6 text-lg leading-8 text-slate-300">
                                 I am Ayshan Musfik, Founder of Code Zorex and a Full-stack Developer focused on building modern websites, business systems, and digital solutions. My work combines clean UI/UX design with scalable backend development using Laravel, Livewire, JavaScript, and MySQL.
                             </p>
+
+                            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+                                <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                                    <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Name</p>
+                                    <p class="mt-2 font-bold text-white">Ayshan Musfik</p>
+                                </div>
+                                <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                                    <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Role</p>
+                                    <p class="mt-2 font-bold text-white">Founder at Code Zorex</p>
+                                </div>
+                                <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                                    <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Location</p>
+                                    <p class="mt-2 font-bold text-white">Sri Lanka</p>
+                                </div>
+                                <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+                                    <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Specialization</p>
+                                    <p class="mt-2 font-bold text-white">Full-stack Development, Laravel, Livewire, UI/UX Design</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
