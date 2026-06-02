@@ -35,32 +35,64 @@
     ];
     $projects = [
         [
+            'title' => 'HHMA Sri Lanka Website',
+            'status' => 'Completed',
+            'type' => 'Non-profit / Organization Website',
+            'tech' => ['Laravel', 'Livewire', 'Tailwind CSS'],
+            'description' => 'A completed responsive website project focused on clean layout, smooth user experience, and organized content sections.',
+            'overview' => 'A completed responsive organization website built to present HHMA Sri Lanka with clear content structure, clean sections, and a smooth browsing experience across devices.',
+            'features' => ['Responsive page layout', 'Organized content sections', 'Clean navigation flow', 'Modern UI sections ready for future updates'],
+            'role' => 'Designed and developed the website structure, frontend layout, and Laravel/Livewire implementation.',
+            'process' => 'Planned the content structure, built reusable sections, refined responsiveness, and polished the user experience for desktop and mobile visitors.',
+            'improvements' => ['Add real project screenshots', 'Add content management features', 'Improve analytics and SEO tracking'],
+            'detailsUrl' => null,
+            'githubUrl' => null,
+            'demoUrl' => null,
+        ],
+        [
             'title' => 'JR Marketing POS System',
-            'type' => 'Business POS System',
+            'status' => 'In Progress',
+            'type' => 'Business Management / POS System',
             'tech' => ['Laravel', 'Livewire', 'MySQL'],
-            'status' => 'Business System',
-            'description' => 'A business management and POS system designed for handling products, sales, stock, and daily operations.',
+            'description' => 'A business management and POS system currently in development for handling products, sales, stock, invoices, and daily operations.',
+            'overview' => 'A business management and POS system being developed to support product handling, stock control, invoices, sales tracking, and daily business operations.',
+            'features' => ['Product and stock management', 'Sales and invoice handling', 'Daily operation tracking', 'Admin-focused business workflow'],
+            'role' => 'Building the full-stack Laravel and Livewire system, including database structure, business workflows, and dashboard interfaces.',
+            'process' => 'Started with core business requirements, planned database entities, built the main operation modules, and continue improving the POS workflow iteratively.',
+            'improvements' => ['Add advanced reporting', 'Add role-based permissions', 'Add printable invoices and analytics dashboard'],
+            'detailsUrl' => null,
+            'githubUrl' => null,
+            'demoUrl' => null,
         ],
         [
             'title' => 'Food Delivery Platform',
-            'type' => 'Food Ordering Web App',
+            'status' => 'Concept / In Progress',
+            'type' => 'Web Application',
             'tech' => ['Laravel', 'Tailwind CSS', 'MySQL'],
-            'status' => 'Concept Build',
             'description' => 'A modern food delivery web application concept with user ordering flow, admin management, and responsive UI.',
+            'overview' => 'A modern food delivery web application concept focused on a clear customer ordering journey, responsive screens, and admin-side management.',
+            'features' => ['Customer ordering flow', 'Responsive food listing pages', 'Admin management concept', 'Database-ready ordering structure'],
+            'role' => 'Created the application concept, UI structure, and Laravel-ready flow for customers and administrators.',
+            'process' => 'Mapped the ordering journey, planned the admin workflow, designed responsive pages, and prepared the project for future feature expansion.',
+            'improvements' => ['Add payment integration', 'Add restaurant dashboard', 'Add order tracking and notifications'],
+            'detailsUrl' => null,
+            'githubUrl' => null,
+            'demoUrl' => null,
         ],
         [
-            'title' => 'HHMA Sri Lanka Website',
-            'type' => 'Organization Website',
-            'tech' => ['Laravel', 'Livewire', 'Tailwind CSS'],
-            'status' => 'Website Project',
-            'description' => 'A modern website project focused on responsive design, clean sections, and smooth user experience.',
-        ],
-        [
-            'title' => 'Velvet Vogue E-commerce',
-            'type' => 'Clothing Store Website',
+            'title' => 'Velvet Vogue E-Commerce',
+            'status' => 'Academic Project',
+            'type' => 'E-Commerce Website',
             'tech' => ['HTML', 'CSS', 'JavaScript'],
-            'status' => 'Frontend Project',
             'description' => 'A clothing store e-commerce website with product listing, cart flow, and user-friendly layout.',
+            'overview' => 'An academic e-commerce website for a clothing store, focused on product browsing, cart flow, and a user-friendly shopping layout.',
+            'features' => ['Product listing layout', 'Cart flow concept', 'Responsive frontend pages', 'Clean shopping interface'],
+            'role' => 'Built the frontend structure, user interface, and JavaScript interactions for the academic project.',
+            'process' => 'Created the page structure, styled the shopping interface, added JavaScript interactions, and refined the layout for usability.',
+            'improvements' => ['Connect to backend checkout', 'Add product filters', 'Add authentication and order history'],
+            'detailsUrl' => null,
+            'githubUrl' => null,
+            'demoUrl' => null,
         ],
     ];
     $experience = [
@@ -521,6 +553,76 @@
                 transform: scale(1.03);
             }
 
+            .project-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 120;
+                display: grid;
+                place-items: center;
+                padding: 1.25rem;
+                background: rgba(2, 6, 23, 0.82);
+                opacity: 0;
+                visibility: hidden;
+                backdrop-filter: blur(18px);
+                transition: opacity 260ms ease, visibility 260ms ease;
+            }
+
+            .project-modal.is-open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .project-modal__panel {
+                width: min(58rem, 100%);
+                max-height: min(86vh, 56rem);
+                overflow: hidden;
+                border: 1px solid rgba(125, 211, 252, 0.2);
+                border-radius: 1.5rem;
+                background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(8, 13, 27, 0.88));
+                box-shadow: 0 0 44px rgba(34, 211, 238, 0.16), 0 28px 90px rgba(0, 0, 0, 0.55);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .project-modal.is-open .project-modal__panel {
+                transform: translateY(0) scale(1);
+            }
+
+            .project-modal__body {
+                max-height: min(86vh, 56rem);
+                overflow-y: auto;
+                padding: clamp(1.25rem, 3vw, 2rem);
+            }
+
+            .project-modal__close {
+                display: grid;
+                width: 2.5rem;
+                height: 2.5rem;
+                place-items: center;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 0.8rem;
+                background: rgba(255, 255, 255, 0.06);
+                color: #e0f2fe;
+                transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+            }
+
+            .project-modal__close:hover {
+                border-color: rgba(103, 232, 249, 0.45);
+                background: rgba(34, 211, 238, 0.1);
+                transform: translateY(-1px);
+            }
+
+            .project-detail-card {
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 1rem;
+                background: rgba(255, 255, 255, 0.045);
+                padding: 1rem;
+            }
+
+            body.modal-open {
+                overflow: hidden;
+            }
+
             .scroll-progress {
                 position: fixed;
                 top: 16vh;
@@ -610,6 +712,11 @@
                     animation: none;
                     opacity: 1;
                     transform: none;
+                }
+
+                .project-modal,
+                .project-modal__panel {
+                    transition: none;
                 }
 
                 .loader-profile-wrap,
@@ -932,8 +1039,21 @@
                                     <h3 class="mt-3 text-xl font-bold text-white">{{ $project['title'] }}</h3>
                                     <p class="mt-3 leading-7 text-slate-400">{{ $project['description'] }}</p>
                                     <div class="mt-5 flex flex-wrap gap-3">
-                                        <a href="#contact" class="cta-premium rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-100">View Project</a>
-                                        <a href="https://github.com/AyshanMusfik" target="_blank" rel="noreferrer" class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/50 hover:text-cyan-100">GitHub</a>
+                                        <button type="button" class="project-detail-trigger cta-premium rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-100" data-project-index="{{ $loop->index }}">
+                                            View Details
+                                        </button>
+
+                                        @if ($project['githubUrl'])
+                                            <a href="{{ $project['githubUrl'] }}" target="_blank" rel="noreferrer" class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/50 hover:text-cyan-100">GitHub</a>
+                                        @else
+                                            <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-500">GitHub Coming Soon</span>
+                                        @endif
+
+                                        @if ($project['demoUrl'])
+                                            <a href="{{ $project['demoUrl'] }}" target="_blank" rel="noreferrer" class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/50 hover:text-cyan-100">Live Demo</a>
+                                        @else
+                                            <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-500">Live Demo Coming Soon</span>
+                                        @endif
                                     </div>
                                 </div>
                             </article>
@@ -977,7 +1097,68 @@
             </footer>
         </div>
 
+        <div id="projectModal" class="project-modal" aria-hidden="true">
+            <div class="project-modal__panel" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+                <div class="project-modal__body">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <p id="projectModalStatus" class="inline-flex rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-xs font-bold uppercase tracking-widest text-cyan-200"></p>
+                            <h2 id="projectModalTitle" class="mt-4 text-3xl font-black text-white sm:text-4xl"></h2>
+                            <p id="projectModalType" class="mt-3 text-sm font-bold uppercase tracking-widest text-slate-400"></p>
+                        </div>
+                        <button type="button" class="project-modal__close" data-modal-close aria-label="Close project details">
+                            <span class="text-xl leading-none">&times;</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-7 grid gap-4 sm:grid-cols-3">
+                        <div class="project-detail-card sm:col-span-2">
+                            <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Placeholder Screenshot Gallery</p>
+                            <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                                <div class="aspect-[16/10] rounded-xl border border-cyan-200/15 bg-[linear-gradient(135deg,rgba(8,47,73,0.85),rgba(15,23,42,0.75)),linear-gradient(90deg,rgba(34,211,238,0.14)_1px,transparent_1px),linear-gradient(rgba(34,211,238,0.12)_1px,transparent_1px)] bg-[size:auto,22px_22px,22px_22px]"></div>
+                                <div class="aspect-[16/10] rounded-xl border border-white/10 bg-white/5"></div>
+                                <div class="aspect-[16/10] rounded-xl border border-white/10 bg-white/5"></div>
+                            </div>
+                        </div>
+                        <div class="project-detail-card">
+                            <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Technologies Used</p>
+                            <div id="projectModalTech" class="mt-4 flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 grid gap-4 lg:grid-cols-2">
+                        <section class="project-detail-card lg:col-span-2">
+                            <h3 class="text-lg font-bold text-white">Project Overview</h3>
+                            <p id="projectModalOverview" class="mt-3 leading-7 text-slate-300"></p>
+                        </section>
+
+                        <section class="project-detail-card">
+                            <h3 class="text-lg font-bold text-white">Key Features</h3>
+                            <ul id="projectModalFeatures" class="mt-3 grid gap-2 text-sm leading-6 text-slate-300"></ul>
+                        </section>
+
+                        <section class="project-detail-card">
+                            <h3 class="text-lg font-bold text-white">My Role</h3>
+                            <p id="projectModalRole" class="mt-3 leading-7 text-slate-300"></p>
+                        </section>
+
+                        <section class="project-detail-card">
+                            <h3 class="text-lg font-bold text-white">Development Process</h3>
+                            <p id="projectModalProcess" class="mt-3 leading-7 text-slate-300"></p>
+                        </section>
+
+                        <section class="project-detail-card">
+                            <h3 class="text-lg font-bold text-white">Future Improvements</h3>
+                            <ul id="projectModalImprovements" class="mt-3 grid gap-2 text-sm leading-6 text-slate-300"></ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <script>
+            window.portfolioProjects = @json($projects);
+
             (() => {
                 const loader = document.getElementById('siteLoader');
 
@@ -1010,6 +1191,10 @@
                 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 const progressBar = document.getElementById('scrollProgressBar');
                 const progressDot = document.getElementById('scrollProgressDot');
+                const projectModal = document.getElementById('projectModal');
+                const projectModalPanel = projectModal?.querySelector('.project-modal__panel');
+                const projectData = window.portfolioProjects || [];
+                let lastFocusedElement = null;
 
                 const revealSelectors = [
                     'main > section:first-child > div:first-child',
@@ -1061,6 +1246,85 @@
                             block: 'start',
                         });
                     });
+                });
+
+                const setListItems = (container, items) => {
+                    if (!container) {
+                        return;
+                    }
+
+                    container.innerHTML = '';
+                    (items || []).forEach((item) => {
+                        const listItem = document.createElement('li');
+                        listItem.className = 'flex gap-2';
+                        listItem.innerHTML = `<span class="text-cyan-300">-</span><span>${item}</span>`;
+                        container.appendChild(listItem);
+                    });
+                };
+
+                const openProjectModal = (project) => {
+                    if (!projectModal || !project) {
+                        return;
+                    }
+
+                    lastFocusedElement = document.activeElement;
+                    document.getElementById('projectModalStatus').textContent = project.status;
+                    document.getElementById('projectModalTitle').textContent = project.title;
+                    document.getElementById('projectModalType').textContent = project.type;
+                    document.getElementById('projectModalOverview').textContent = project.overview || project.description;
+                    document.getElementById('projectModalRole').textContent = project.role || 'Full project planning, interface design, and development support.';
+                    document.getElementById('projectModalProcess').textContent = project.process || 'Planned the product flow, built the core interface, and refined the project for responsive use.';
+
+                    const techContainer = document.getElementById('projectModalTech');
+                    techContainer.innerHTML = '';
+                    (project.tech || []).forEach((tech) => {
+                        const chip = document.createElement('span');
+                        chip.className = 'rounded-md border border-white/10 bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-200';
+                        chip.textContent = tech;
+                        techContainer.appendChild(chip);
+                    });
+
+                    setListItems(document.getElementById('projectModalFeatures'), project.features);
+                    setListItems(document.getElementById('projectModalImprovements'), project.improvements);
+
+                    projectModal.classList.add('is-open');
+                    projectModal.setAttribute('aria-hidden', 'false');
+                    document.body.classList.add('modal-open');
+                    projectModal.querySelector('[data-modal-close]')?.focus();
+                };
+
+                const closeProjectModal = () => {
+                    if (!projectModal || !projectModal.classList.contains('is-open')) {
+                        return;
+                    }
+
+                    projectModal.classList.remove('is-open');
+                    projectModal.setAttribute('aria-hidden', 'true');
+                    document.body.classList.remove('modal-open');
+                    lastFocusedElement?.focus?.();
+                };
+
+                document.querySelectorAll('.project-detail-trigger').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        const project = projectData[Number(button.dataset.projectIndex)];
+                        openProjectModal(project);
+                    });
+                });
+
+                projectModal?.querySelectorAll('[data-modal-close]').forEach((button) => {
+                    button.addEventListener('click', closeProjectModal);
+                });
+
+                projectModal?.addEventListener('click', (event) => {
+                    if (event.target === projectModal) {
+                        closeProjectModal();
+                    }
+                });
+
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape') {
+                        closeProjectModal();
+                    }
                 });
 
                 const revealItems = document.querySelectorAll('.reveal');
