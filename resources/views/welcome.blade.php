@@ -1000,12 +1000,15 @@
                             Helping businesses build modern websites, scalable systems, and <span class="text-brand-highlight">Digital Products</span> that deliver real results through clean development and thoughtful design.
                         </p>
 
-                        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+                        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                             <a href="#projects" class="rounded-lg bg-cyan-300 px-6 py-3 text-center text-sm font-bold text-slate-950 shadow-[0_0_36px_rgba(34,211,238,0.28)] transition hover:-translate-y-0.5 hover:bg-cyan-200">
                                 View Projects
                             </a>
                             <a href="#contact" class="cta-premium rounded-lg border border-white/15 bg-white/10 px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-cyan-200/60 hover:bg-white/15">
                                 Contact Me
+                            </a>
+                            <a href="{{ asset('assets/docs/Ayshan_CV.pdf') }}" download class="cta-premium rounded-lg border border-cyan-300/35 bg-cyan-300/10 px-6 py-3 text-center text-sm font-bold text-cyan-100 transition hover:-translate-y-0.5 hover:border-cyan-200/75 hover:bg-cyan-300/15 hover:shadow-[0_0_28px_rgba(34,211,238,0.22)]">
+                                Download CV
                             </a>
                         </div>
                     </div>
