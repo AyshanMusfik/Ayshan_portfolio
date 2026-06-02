@@ -51,7 +51,7 @@
     ];
     $experience = [
         ['year' => '2024', 'title' => 'Started HND in Software Engineering'],
-        ['year' => '2025', 'title' => 'Founded Code Zorex'],
+        ['year' => '2025', 'title' => 'Founded CodeZorex'],
         ['year' => '2025', 'title' => 'Started Real-world Client Projects'],
         ['year' => '2026', 'title' => 'Full-stack Development Focus'],
     ];
@@ -68,8 +68,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Ayshan Musfik, Founder at Code Zorex and Full-stack Developer.">
-        <title>Ayshan Musfik | Code Zorex</title>
+        <meta name="description" content="Ayshan Musfik, Founder at CodeZorex and Full-stack Developer.">
+        <title>Ayshan Musfik | CodeZorex</title>
 
         <script src="https://cdn.tailwindcss.com"></script>
         <script>
@@ -101,6 +101,28 @@
 
             .cyan-glow {
                 box-shadow: 0 0 32px rgba(34, 211, 238, 0.18), 0 0 80px rgba(37, 99, 235, 0.12);
+            }
+
+            .section-neon-line {
+                width: clamp(4.5rem, 8vw, 7.5rem);
+                height: 2px;
+                margin-top: 1rem;
+                border-radius: 999px;
+                background: linear-gradient(90deg, rgba(34, 211, 238, 0.95), rgba(59, 130, 246, 0.9), rgba(103, 232, 249, 0.7));
+                box-shadow: 0 0 14px rgba(34, 211, 238, 0.55), 0 0 28px rgba(59, 130, 246, 0.24);
+                animation: neon-line-pulse 2.8s ease-in-out infinite;
+            }
+
+            @keyframes neon-line-pulse {
+                0%, 100% {
+                    opacity: 0.55;
+                    box-shadow: 0 0 10px rgba(34, 211, 238, 0.38), 0 0 20px rgba(59, 130, 246, 0.18);
+                }
+
+                50% {
+                    opacity: 1;
+                    box-shadow: 0 0 18px rgba(34, 211, 238, 0.72), 0 0 34px rgba(59, 130, 246, 0.32);
+                }
             }
 
             .skill-reel {
@@ -323,6 +345,10 @@
                 .skill-reel-track {
                     animation: none;
                 }
+
+                .section-neon-line {
+                    animation: none;
+                }
             }
         </style>
     </head>
@@ -342,9 +368,14 @@
             <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#020617]/80 backdrop-blur-2xl">
                 <input id="mobile-menu" type="checkbox" class="peer hidden">
                 <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-                    <a href="#home" class="group inline-flex items-center gap-3">
-                        <span class="grid h-10 w-10 place-items-center rounded-lg border border-cyan-300/30 bg-cyan-300/10 font-extrabold text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.22)] transition group-hover:border-cyan-200/70">AM</span>
-                        <span class="text-base font-bold text-white">Ayshan Musfik</span>
+                    <a href="#home" class="group inline-flex items-center gap-3.5">
+                        <span class="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-cyan-300/30 bg-white shadow-[0_0_28px_rgba(34,211,238,0.24)] transition group-hover:border-cyan-200/70 group-hover:shadow-[0_0_34px_rgba(34,211,238,0.3)]">
+                            <img src="{{ asset('images/codezorex-logo.png') }}" alt="CodeZorex logo" class="h-full w-full object-contain" loading="eager" decoding="async">
+                        </span>
+                        <span class="flex flex-col leading-none">
+                            <span class="text-[15px] font-extrabold tracking-tight text-white sm:text-base">Ayshan Musfik</span>
+                            <span class="mt-1 text-[11px] font-semibold text-cyan-200/85 sm:text-xs">Founder @ CodeZorex</span>
+                        </span>
                     </a>
 
                     <div class="hidden items-center gap-1 md:flex">
@@ -376,14 +407,14 @@
                     <div class="max-w-3xl">
                         <div class="mb-6 inline-flex items-center gap-3 rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-sm font-semibold text-cyan-100">
                             <span class="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.9)]"></span>
-                            Founder at Code Zorex
+                            Founder at CodeZorex
                         </div>
 
                         <h1 class="text-5xl font-black leading-[1.02] text-white sm:text-6xl lg:text-7xl">
                             Ayshan Musfik
                         </h1>
                         <p class="mt-5 max-w-2xl text-xl font-semibold text-cyan-100 sm:text-2xl">
-                            Founder at Code Zorex | Full-stack Developer
+                            Founder at CodeZorex | Full-stack Developer
                         </p>
                         <p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
                             Building modern websites, business systems, and digital solutions using Laravel, Livewire, and UI/UX principles.
@@ -403,8 +434,15 @@
                         <div class="glass-panel cyan-glow relative rounded-2xl p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-200/35 sm:p-7">
                             <div class="flex items-center justify-between border-b border-white/10 pb-5">
                                 <div>
-                                    <p class="text-sm font-semibold text-cyan-200">Code Zorex</p>
-                                    <p class="mt-1 text-xs text-slate-400">Digital products and systems</p>
+                                    <div class="flex items-center gap-3">
+                                        <span class="grid h-12 w-12 place-items-center overflow-hidden rounded-xl border border-cyan-300/30 bg-white shadow-[0_0_30px_rgba(34,211,238,0.24)]">
+                                            <img src="{{ asset('images/codezorex-logo.png') }}" alt="CodeZorex logo" class="h-full w-full object-contain" loading="lazy" decoding="async">
+                                        </span>
+                                        <div>
+                                            <p class="text-sm font-semibold text-cyan-200">CodeZorex</p>
+                                            <p class="mt-1 text-xs text-slate-400">Digital products and systems</p>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="flex gap-2">
                                     <span class="h-3 w-3 rounded-full bg-cyan-300/80"></span>
@@ -443,15 +481,16 @@
                             </div>
                             <div class="mt-5 rounded-xl border border-white/10 bg-white/5 p-4">
                                 <p class="text-sm font-bold text-white">Ayshan Musfik</p>
-                                <p class="mt-1 text-xs font-semibold text-cyan-200">Founder at Code Zorex | Full-stack Developer</p>
+                                <p class="mt-1 text-xs font-semibold text-cyan-200">Founder at CodeZorex | Full-stack Developer</p>
                             </div>
                         </div>
 
                         <div class="glass-panel rounded-2xl p-6 sm:p-8">
                             <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">About Me</p>
                             <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Developer thinking with founder ownership.</h2>
+                            <div class="section-neon-line" aria-hidden="true"></div>
                             <p class="mt-6 text-lg leading-8 text-slate-300">
-                                I am Ayshan Musfik, Founder of Code Zorex and a Full-stack Developer focused on building modern websites, business systems, and digital solutions. My work combines clean UI/UX design with scalable backend development using Laravel, Livewire, JavaScript, and MySQL.
+                                I am Ayshan Musfik, Founder of CodeZorex and a Full-stack Developer focused on building modern websites, business systems, and digital solutions. My work combines clean UI/UX design with scalable backend development using Laravel, Livewire, JavaScript, and MySQL.
                             </p>
 
                             <div class="mt-8 grid gap-4 sm:grid-cols-2">
@@ -461,7 +500,7 @@
                                 </div>
                                 <div class="rounded-xl border border-white/10 bg-white/5 p-4">
                                     <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Role</p>
-                                    <p class="mt-2 font-bold text-white">Founder at Code Zorex</p>
+                                    <p class="mt-2 font-bold text-white">Founder at CodeZorex</p>
                                 </div>
                                 <div class="rounded-xl border border-white/10 bg-white/5 p-4">
                                     <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Location</p>
@@ -481,6 +520,7 @@
                         <div>
                             <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Experience Timeline</p>
                             <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Professional growth path</h2>
+                            <div class="section-neon-line" aria-hidden="true"></div>
                         </div>
                         <p class="max-w-xl text-sm leading-6 text-slate-400">A recruiter-friendly snapshot of education, startup building, client work, and full-stack development focus.</p>
                     </div>
@@ -500,6 +540,7 @@
                         <div class="glass-panel rounded-2xl p-6 sm:p-8">
                             <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">TECH STACK</p>
                             <h2 class="mt-4 text-4xl font-extrabold leading-tight text-white sm:text-5xl">Software Skills</h2>
+                            <div class="section-neon-line" aria-hidden="true"></div>
                             <p class="mt-5 max-w-xl text-base leading-7 text-slate-400">
                                 A focused toolkit for building modern web applications, responsive interfaces, and business systems.
                             </p>
@@ -539,8 +580,9 @@
                 </section>
 
                 <section id="services" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-                    <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Code Zorex Services</p>
+                    <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">CodeZorex Services</p>
                     <h2 class="mt-4 max-w-3xl text-3xl font-extrabold text-white sm:text-4xl">Digital services for founders, teams, and growing businesses.</h2>
+                    <div class="section-neon-line" aria-hidden="true"></div>
 
                     <div class="mt-10 grid gap-5 md:grid-cols-2">
                         @foreach ($services as $service)
@@ -557,6 +599,7 @@
                         <div>
                             <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Featured Projects</p>
                             <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Ready for future project screenshots.</h2>
+                            <div class="section-neon-line" aria-hidden="true"></div>
                         </div>
                         <a href="#contact" class="rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/60 hover:text-cyan-100">Discuss a Build</a>
                     </div>
@@ -596,7 +639,8 @@
                             <div>
                                 <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Contact</p>
                                 <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Let's build something sharp and useful.</h2>
-                                <p class="mt-5 leading-8 text-slate-300">Reach out for Laravel websites, business systems, UI/UX design, or long-term digital product support through Code Zorex.</p>
+                                <div class="section-neon-line" aria-hidden="true"></div>
+                                <p class="mt-5 leading-8 text-slate-300">Reach out for Laravel websites, business systems, UI/UX design, or long-term digital product support through CodeZorex.</p>
                             </div>
                             <div class="grid gap-4">
                                 @foreach ($contacts as $contact)
@@ -612,7 +656,7 @@
             </main>
 
             <footer class="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500 lg:px-8">
-                &copy; 2026 Code Zorex. All rights reserved.
+                &copy; 2026 CodeZorex. All rights reserved.
             </footer>
         </div>
 
