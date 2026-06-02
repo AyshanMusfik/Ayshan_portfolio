@@ -12,14 +12,28 @@
         'Figma' => 'UI/UX Design Tool',
     ];
     $techIcons = [
+        'HTML' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
+        'CSS' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
         'Laravel' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg',
         'Livewire' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/livewire/livewire-original.svg',
         'PHP' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg',
         'Tailwind CSS' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
         'JavaScript' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
         'MySQL' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
+        'SQL' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg',
         'GitHub' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg',
+        'VS Code' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg',
         'Figma' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg',
+        'React' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+        'TypeScript' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
+        'APIs' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg',
+    ];
+    $skillCategories = [
+        ['title' => 'Frontend', 'skills' => ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS']],
+        ['title' => 'Backend', 'skills' => ['PHP', 'Laravel', 'Livewire']],
+        ['title' => 'Database', 'skills' => ['MySQL', 'SQL']],
+        ['title' => 'Tools & Design', 'skills' => ['GitHub', 'VS Code', 'Figma']],
+        ['title' => 'Currently Learning', 'skills' => ['React', 'TypeScript', 'APIs']],
     ];
     $stats = [
         ['value' => '10+', 'label' => 'Projects Completed'],
@@ -45,7 +59,7 @@
             'role' => 'Designed and developed the website structure, frontend layout, and Laravel/Livewire implementation.',
             'process' => 'Planned the content structure, built reusable sections, refined responsiveness, and polished the user experience for desktop and mobile visitors.',
             'improvements' => ['Add real project screenshots', 'Add content management features', 'Improve analytics and SEO tracking'],
-            'detailsUrl' => null,
+            'detailsUrl' => route('projects.hhma-sri-lanka-website'),
             'githubUrl' => null,
             'demoUrl' => null,
         ],
@@ -60,13 +74,13 @@
             'role' => 'Building the full-stack Laravel and Livewire system, including database structure, business workflows, and dashboard interfaces.',
             'process' => 'Started with core business requirements, planned database entities, built the main operation modules, and continue improving the POS workflow iteratively.',
             'improvements' => ['Add advanced reporting', 'Add role-based permissions', 'Add printable invoices and analytics dashboard'],
-            'detailsUrl' => null,
+            'detailsUrl' => route('projects.jr-marketing-pos-system'),
             'githubUrl' => null,
             'demoUrl' => null,
         ],
         [
             'title' => 'Food Delivery Platform',
-            'status' => 'Concept / In Progress',
+            'status' => 'Concept',
             'type' => 'Web Application',
             'tech' => ['Laravel', 'Tailwind CSS', 'MySQL'],
             'description' => 'A modern food delivery web application concept with user ordering flow, admin management, and responsive UI.',
@@ -75,7 +89,7 @@
             'role' => 'Created the application concept, UI structure, and Laravel-ready flow for customers and administrators.',
             'process' => 'Mapped the ordering journey, planned the admin workflow, designed responsive pages, and prepared the project for future feature expansion.',
             'improvements' => ['Add payment integration', 'Add restaurant dashboard', 'Add order tracking and notifications'],
-            'detailsUrl' => null,
+            'detailsUrl' => route('projects.food-delivery-platform'),
             'githubUrl' => null,
             'demoUrl' => null,
         ],
@@ -113,6 +127,12 @@
         ['label' => 'GitHub', 'value' => 'github.com/AyshanMusfik', 'url' => 'https://github.com/AyshanMusfik'],
         ['label' => 'WhatsApp', 'value' => '+94 75 999 2494', 'url' => 'https://wa.me/94759992494'],
     ];
+    $contactIcons = [
+        'Email' => '<path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/>',
+        'LinkedIn' => '<rect x="3" y="8.5" width="4" height="12"/><circle cx="5" cy="4.5" r="2"/><path d="M11 8.5h3.8v1.8c.7-1.1 1.9-2.1 4-2.1 3 0 5.2 2 5.2 6.2v6.1h-4v-5.7c0-1.7-.7-2.8-2.1-2.8-1.2 0-1.9.8-2.2 1.6-.1.3-.1.7-.1 1.1v5.8H11z"/>',
+        'GitHub' => '<path d="M15 22v-3.5a3.5 3.5 0 0 0-1-2.5c3.3-.4 6.8-1.6 6.8-7.1a5.5 5.5 0 0 0-1.5-3.8 5.1 5.1 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7.1 0C5.5.5 4.3.9 4.3.9a5.1 5.1 0 0 0-.1 3.7 5.5 5.5 0 0 0-1.5 3.8c0 5.5 3.4 6.7 6.7 7.1a3.5 3.5 0 0 0-1 2.5V22"/><path d="M8 19c-2.5.8-3.5-1-4-2"/>',
+        'WhatsApp' => '<path d="M3 21l1.4-5A8.8 8.8 0 1 1 8 19.5z"/><path d="M9.2 7.8c.2-.4.4-.4.7-.4h.6c.2 0 .4.1.5.4l.8 1.9c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2.1 2 .3.2.5.2.7-.1l.7-.8c.2-.2.4-.3.7-.2l1.8.8c.3.1.5.3.5.6 0 .8-.6 1.7-1.4 2-1 .4-2.5.1-4.4-1-1.8-1-3.1-2.4-3.8-3.8-.8-1.6-.9-2.9-.4-3.8z"/>',
+    ];
 @endphp
 
 <!DOCTYPE html>
@@ -120,8 +140,25 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Ayshan Musfik, Founder at CodeZorex and Full-stack Developer.">
-        <title>Ayshan Musfik | CodeZorex</title>
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+        <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+        <meta name="theme-color" content="#020617">
+        <title>Ayshan Musfik | Founder @ CodeZorex | Full-Stack Developer</title>
+        <meta name="description" content="Software Engineering Student, Founder of CodeZorex, and Full-Stack Developer specializing in Laravel, Livewire, UI/UX Design, Business Systems, and Modern Web Applications.">
+        <meta name="keywords" content="Ayshan Musfik, CodeZorex, Full-Stack Developer, Laravel Developer, Livewire Developer, Software Engineer, UI UX Designer, Business Systems, Web Development, Sri Lanka Developer">
+        <meta name="author" content="Ayshan Musfik">
+        <meta name="robots" content="index, follow">
+        <link rel="canonical" href="{{ url('/') }}">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ url('/') }}">
+        <meta property="og:title" content="Ayshan Musfik | Founder @ CodeZorex">
+        <meta property="og:description" content="Building modern websites, business systems, and digital solutions using Laravel, Livewire, and UI/UX principles.">
+        <meta property="og:site_name" content="Ayshan Musfik | CodeZorex">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Ayshan Musfik | Founder @ CodeZorex">
+        <meta name="twitter:description" content="Building modern websites, business systems, and digital solutions using Laravel, Livewire, and UI/UX principles.">
 
         <script src="https://cdn.tailwindcss.com"></script>
         <script>
@@ -492,6 +529,68 @@
                 background: rgba(34, 211, 238, 0.08);
             }
 
+            .skill-category {
+                min-height: 13rem;
+                transition: transform 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+            }
+
+            .skill-category:hover {
+                border-color: rgba(103, 232, 249, 0.45);
+                box-shadow: 0 0 22px rgba(34, 211, 238, 0.14), 0 14px 32px rgba(0, 0, 0, 0.24);
+                transform: translateY(-4px);
+            }
+
+            .skill-loop {
+                position: relative;
+                overflow: hidden;
+                -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+                mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+            }
+
+            .skill-loop-track {
+                display: flex;
+                width: max-content;
+                gap: 0.75rem;
+                animation: skill-loop-scroll 24s linear infinite;
+                animation-play-state: paused;
+                transform: translate3d(0, 0, 0);
+            }
+
+            .skill-category.is-running .skill-loop-track {
+                animation-play-state: running;
+                will-change: transform;
+            }
+
+            .skill-category:hover .skill-loop-track {
+                animation-play-state: paused;
+            }
+
+            .skill-loop-chip {
+                display: inline-flex;
+                min-width: max-content;
+                align-items: center;
+                gap: 0.65rem;
+                border: 1px solid rgba(125, 211, 252, 0.16);
+                border-radius: 0.9rem;
+                background: rgba(255, 255, 255, 0.055);
+                padding: 0.75rem 0.95rem;
+                color: #e2e8f0;
+                font-size: 0.88rem;
+                font-weight: 700;
+            }
+
+            .skill-loop-chip img {
+                width: 1.65rem;
+                height: 1.65rem;
+                object-fit: contain;
+                filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.22));
+            }
+
+            .skill-loop-chip img.skill-icon-github,
+            .skill-loop-chip img.skill-icon-api {
+                filter: invert(1) drop-shadow(0 0 8px rgba(103, 232, 249, 0.22));
+            }
+
             @keyframes skill-stack-scroll {
                 from {
                     transform: translateY(0);
@@ -499,6 +598,16 @@
 
                 to {
                     transform: translateY(-50%);
+                }
+            }
+
+            @keyframes skill-loop-scroll {
+                from {
+                    transform: translate3d(0, 0, 0);
+                }
+
+                to {
+                    transform: translate3d(-50%, 0, 0);
                 }
             }
 
@@ -651,6 +760,7 @@
 
             body.modal-open .ambient-sweep,
             body.modal-open .skill-reel-track,
+            body.modal-open .skill-loop-track,
             body.modal-open .section-neon-line {
                 animation-play-state: paused !important;
                 will-change: auto !important;
@@ -749,6 +859,14 @@
                     margin-left: 0;
                     transform: none;
                 }
+
+                .skill-category {
+                    min-height: 11.5rem;
+                }
+
+                .skill-loop-track {
+                    animation-duration: 36s;
+                }
             }
 
             @media (prefers-reduced-motion: reduce) {
@@ -765,6 +883,10 @@
                 }
 
                 .skill-reel-track {
+                    animation: none;
+                }
+
+                .skill-loop-track {
                     animation: none;
                 }
 
@@ -1013,46 +1135,58 @@
                 </section>
 
                 <section id="skills" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-                    <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-                        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                    <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <div>
                             <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">TECH STACK</p>
                             <h2 class="mt-4 text-4xl font-extrabold leading-tight text-white sm:text-5xl">Software Skills</h2>
                             <div class="section-neon-line" aria-hidden="true"></div>
-                            <p class="mt-5 max-w-xl text-base leading-7 text-slate-400">
-                                A focused toolkit for building modern web applications, responsive interfaces, and business systems.
-                            </p>
-
-                            <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
-                                @foreach ($techStack as $tool)
-                                    <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/45 hover:bg-cyan-300/10 hover:text-cyan-100 hover:shadow-[0_0_24px_rgba(34,211,238,0.12)]">
-                                        <span class="skill-chip-icon">
-                                            <img src="{{ $techIcons[$tool] }}" alt="{{ $tool }} icon" loading="lazy" decoding="async" class="{{ $tool === 'GitHub' ? 'skill-icon-github' : '' }}">
-                                        </span>
-                                        <span>{{ $tool }}</span>
-                                    </div>
-                                @endforeach
-                            </div>
                         </div>
+                        <p class="max-w-xl text-sm leading-6 text-slate-400">
+                            A focused toolkit for building modern web applications, responsive interfaces, and business systems.
+                        </p>
+                    </div>
 
-                        <div class="glass-panel cyan-glow rounded-2xl p-5 sm:p-7">
-                            <div class="skill-reel">
-                                <div class="skill-reel-track">
-                                    @for ($i = 0; $i < 2; $i++)
-                                        @foreach ($techStack as $tool)
-                                            <article class="skill-reel-card">
-                                                <div class="skill-reel-icon">
-                                                    <img src="{{ $techIcons[$tool] }}" alt="{{ $tool }} icon" loading="lazy" decoding="async" class="{{ $tool === 'GitHub' ? 'skill-icon-github' : '' }}">
-                                                </div>
-                                                <div>
-                                                    <h3 class="text-lg font-extrabold text-white">{{ $tool }}</h3>
-                                                    <p class="mt-1 text-xs font-bold uppercase tracking-widest text-cyan-200">{{ $skillLabels[$tool] }}</p>
-                                                </div>
-                                            </article>
-                                        @endforeach
-                                    @endfor
+                    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                        @foreach ($skillCategories as $category)
+                            <article class="skill-category glass-panel rounded-2xl p-6">
+                                <div class="flex items-center gap-3">
+                                    <span class="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.85)]"></span>
+                                    <h3 class="text-xl font-extrabold text-white">{{ $category['title'] }}</h3>
                                 </div>
-                            </div>
-                        </div>
+
+                                <div class="skill-loop mt-7">
+                                    <div class="skill-loop-track">
+                                        @for ($i = 0; $i < 2; $i++)
+                                            @foreach ($category['skills'] as $skill)
+                                                <span class="skill-loop-chip">
+                                                    <img src="{{ $techIcons[$skill] }}" alt="{{ $skill }} icon" loading="lazy" decoding="async" class="{{ $skill === 'GitHub' ? 'skill-icon-github' : ($skill === 'APIs' ? 'skill-icon-api' : '') }}">
+                                                    <span>{{ $skill }}</span>
+                                                </span>
+                                            @endforeach
+                                        @endfor
+                                    </div>
+                                </div>
+
+                                <p class="mt-6 text-sm leading-6 text-slate-400">
+                                    @switch($category['title'])
+                                        @case('Frontend')
+                                            Interface technologies for clean, responsive user experiences.
+                                            @break
+                                        @case('Backend')
+                                            Server-side tools for scalable web applications and business systems.
+                                            @break
+                                        @case('Database')
+                                            Data tools for storing, querying, and managing application records.
+                                            @break
+                                        @case('Tools & Design')
+                                            Workflow and design tools used to plan, build, and ship projects.
+                                            @break
+                                        @default
+                                            New technologies I am actively improving for future development work.
+                                    @endswitch
+                                </p>
+                            </article>
+                        @endforeach
                     </div>
                 </section>
 
@@ -1118,24 +1252,30 @@
                                     </div>
                                 </div>
                                 <div class="p-6">
-                                    <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">{{ $project['type'] }}</p>
+                                    @php
+                                        $statusClass = match ($project['status']) {
+                                            'Completed' => 'border-cyan-300/25 bg-cyan-300/10 text-cyan-100 shadow-[0_0_18px_rgba(34,211,238,0.16)]',
+                                            'In Progress' => 'border-amber-300/25 bg-amber-300/10 text-amber-100 shadow-[0_0_18px_rgba(251,191,36,0.14)]',
+                                            'Concept' => 'border-purple-300/25 bg-purple-300/10 text-purple-100 shadow-[0_0_18px_rgba(168,85,247,0.14)]',
+                                            default => 'border-cyan-300/20 bg-cyan-300/10 text-cyan-100',
+                                        };
+                                    @endphp
+
+                                    <div class="flex flex-wrap items-center gap-3">
+                                        <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">{{ $project['type'] }}</p>
+                                        <span class="rounded-lg border px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest {{ $statusClass }}">{{ $project['status'] }}</span>
+                                    </div>
                                     <h3 class="mt-3 text-xl font-bold text-white">{{ $project['title'] }}</h3>
                                     <p class="mt-3 leading-7 text-slate-400">{{ $project['description'] }}</p>
                                     <div class="mt-5 flex flex-wrap gap-3">
-                                        <button type="button" class="project-detail-trigger cta-premium rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-100" data-project-index="{{ $loop->index }}">
-                                            View Details
-                                        </button>
-
-                                        @if ($project['githubUrl'])
-                                            <a href="{{ $project['githubUrl'] }}" target="_blank" rel="noreferrer" class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/50 hover:text-cyan-100">GitHub</a>
+                                        @if ($project['detailsUrl'])
+                                            <a href="{{ $project['detailsUrl'] }}" class="cta-premium rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-100">
+                                                View Details
+                                            </a>
                                         @else
-                                            <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-500">GitHub Coming Soon</span>
-                                        @endif
-
-                                        @if ($project['demoUrl'])
-                                            <a href="{{ $project['demoUrl'] }}" target="_blank" rel="noreferrer" class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/50 hover:text-cyan-100">Live Demo</a>
-                                        @else
-                                            <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-500">Live Demo Coming Soon</span>
+                                            <button type="button" class="project-detail-trigger cta-premium rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-100" data-project-index="{{ $loop->index }}">
+                                                View Details
+                                            </button>
                                         @endif
                                     </div>
                                 </div>
@@ -1164,9 +1304,16 @@
                             </div>
                             <div class="grid gap-4">
                                 @foreach ($contacts as $contact)
-                                    <a href="{{ $contact['url'] }}" target="{{ str_starts_with($contact['url'], 'mailto:') ? '_self' : '_blank' }}" rel="noreferrer" class="rounded-xl border border-white/10 bg-white/5 p-5 transition hover:border-cyan-200/50 hover:bg-white/10">
-                                        <span class="text-sm font-semibold text-slate-400">{{ $contact['label'] }}</span>
-                                        <span class="mt-1 block break-words font-bold text-white">{{ $contact['value'] }}</span>
+                                    <a href="{{ $contact['url'] }}" target="{{ str_starts_with($contact['url'], 'mailto:') ? '_self' : '_blank' }}" rel="noreferrer" class="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/50 hover:bg-white/10 hover:shadow-[0_0_24px_rgba(34,211,238,0.13)]">
+                                        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cyan-300/25 bg-cyan-300/10 p-2.5 text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.14)] transition duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/50 group-hover:text-cyan-100 group-hover:shadow-[0_0_26px_rgba(34,211,238,0.28)]">
+                                            <svg class="h-7 w-7" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                                {!! $contactIcons[$contact['label']] !!}
+                                            </svg>
+                                        </span>
+                                        <span class="min-w-0">
+                                            <span class="text-sm font-semibold text-slate-400">{{ $contact['label'] }}</span>
+                                            <span class="mt-1 block break-words font-bold text-white">{{ $contact['value'] }}</span>
+                                        </span>
                                     </a>
                                 @endforeach
                             </div>
@@ -1175,8 +1322,55 @@
                 </section>
             </main>
 
-            <footer class="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500 lg:px-8">
-                &copy; 2026 CodeZorex. All rights reserved.
+            <footer class="px-5 pb-8 pt-4 lg:px-8">
+                <div class="glass-panel mx-auto max-w-7xl rounded-2xl p-6 sm:p-8">
+                    <div class="grid gap-8 md:grid-cols-[1.3fr_0.8fr_0.8fr]">
+                        <div>
+                            <div class="flex items-center gap-4">
+                                <span class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-cyan-300/25 bg-white shadow-[0_0_24px_rgba(34,211,238,0.18)]">
+                                    <img src="{{ asset('images/codezorex-logo.png') }}" alt="CodeZorex logo" class="h-full w-full object-contain" loading="lazy" decoding="async">
+                                </span>
+                                <div>
+                                    <p class="text-lg font-extrabold text-white">Ayshan Musfik</p>
+                                    <p class="mt-1 text-sm font-semibold text-cyan-200">Founder @ CodeZorex</p>
+                                </div>
+                            </div>
+                            <p class="mt-5 max-w-md text-sm leading-7 text-slate-400">
+                                Building modern websites, business systems, and digital solutions with a focus on clean design and scalable development.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-cyan-300">Quick Links</h3>
+                            <nav class="mt-4 grid gap-2 text-sm" aria-label="Footer navigation">
+                                @foreach ($navLinks as $link)
+                                    <a href="#{{ strtolower($link) }}" class="w-fit text-slate-400 transition duration-300 hover:translate-x-1 hover:text-cyan-200">{{ $link }}</a>
+                                @endforeach
+                            </nav>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-cyan-300">Connect</h3>
+                            <div class="mt-4 grid gap-2 text-sm">
+                                @foreach (['LinkedIn', 'GitHub', 'Email', 'WhatsApp'] as $label)
+                                    @php
+                                        $contact = collect($contacts)->firstWhere('label', $label);
+                                    @endphp
+
+                                    @if ($contact)
+                                        <a href="{{ $contact['url'] }}" target="{{ str_starts_with($contact['url'], 'mailto:') ? '_self' : '_blank' }}" rel="noreferrer" class="w-fit text-slate-400 transition duration-300 hover:translate-x-1 hover:text-cyan-200">
+                                            {{ $contact['label'] }}
+                                        </a>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 border-t border-cyan-300/20 pt-5 text-sm text-slate-500">
+                        &copy; 2026 CodeZorex. All rights reserved.
+                    </div>
+                </div>
             </footer>
         </div>
 
@@ -1439,7 +1633,7 @@
 
                 const revealItems = document.querySelectorAll('.reveal');
                 const sectionLines = document.querySelectorAll('.section-neon-line');
-                const runningAnimationItems = document.querySelectorAll('.skill-reel, .ambient-sweep');
+                const runningAnimationItems = document.querySelectorAll('.skill-reel, .skill-category, .ambient-sweep');
 
                 sectionLines.forEach((line) => {
                     line.addEventListener('animationend', () => {

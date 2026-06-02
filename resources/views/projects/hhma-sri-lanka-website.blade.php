@@ -1,0 +1,312 @@
+@php
+    $features = ['Responsive page layout', 'Clean section structure', 'Smooth user experience', 'Project/testimonial slider', 'Modern UI styling', 'Mobile-friendly design'];
+    $technologies = ['Laravel', 'Livewire', 'Tailwind CSS'];
+    $sections = [
+        [
+            'label' => 'Project Overview',
+            'title' => 'A clean organization website for HHMA Sri Lanka.',
+            'copy' => 'This project focused on building a clean, responsive, and user-friendly website for HHMA Sri Lanka with organized content sections, smooth navigation, and a modern layout.',
+        ],
+        [
+            'label' => 'My Role',
+            'title' => 'Frontend structure, Laravel setup, and responsive UI delivery.',
+            'copy' => 'My role covered planning the website structure, building organized page sections, implementing the Laravel and Livewire foundation, and polishing the responsive interface for desktop and mobile visitors.',
+        ],
+        [
+            'label' => 'Development Process',
+            'title' => 'Structured content first, then polished user experience.',
+            'copy' => 'The development process started with arranging the main content areas, then building reusable sections, refining spacing, improving navigation flow, and testing responsiveness across common screen sizes.',
+        ],
+        [
+            'label' => 'Project Outcome',
+            'title' => 'A completed website with a professional organization presence.',
+            'copy' => 'The completed website gives HHMA Sri Lanka a clean digital presence with readable sections, modern styling, smooth browsing, and a layout ready for future content and screenshot updates.',
+        ],
+    ];
+@endphp
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+        <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+        <meta name="theme-color" content="#020617">
+        <meta name="description" content="HHMA Sri Lanka Website project detail by Ayshan Musfik, Founder @ CodeZorex.">
+        <title>HHMA Sri Lanka Website | CodeZorex</title>
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        },
+                    },
+                },
+            }
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            body {
+                background: #020617;
+                color: #e5eefb;
+            }
+
+            .glass-panel {
+                position: relative;
+                overflow: hidden;
+                border: 1px solid rgba(125, 211, 252, 0.16);
+                background: linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(8, 13, 27, 0.66));
+                box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+                backdrop-filter: blur(10px);
+                contain: paint;
+            }
+
+            .glass-panel::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: linear-gradient(115deg, rgba(255, 255, 255, 0.07), transparent 30%, transparent 74%, rgba(103, 232, 249, 0.05));
+                opacity: 0.28;
+            }
+
+            .cyan-glow {
+                box-shadow: 0 0 22px rgba(34, 211, 238, 0.14), 0 0 48px rgba(37, 99, 235, 0.1);
+            }
+
+            .section-line {
+                width: 5.5rem;
+                height: 2px;
+                margin-top: 1rem;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #67e8f9, #3b82f6);
+                box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+                transform: scaleX(0);
+                transform-origin: left center;
+                transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .section-line.is-visible {
+                transform: scaleX(1);
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(24px);
+                transition: opacity 850ms ease, transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .reveal.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .premium-hover {
+                transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
+            }
+
+            .premium-hover:hover {
+                transform: translateY(-4px);
+                border-color: rgba(103, 232, 249, 0.44);
+                box-shadow: 0 0 22px rgba(34, 211, 238, 0.14), 0 14px 32px rgba(0, 0, 0, 0.24);
+            }
+
+            .ambient {
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                pointer-events: none;
+                background:
+                    radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.16), transparent 28%),
+                    radial-gradient(circle at 86% 26%, rgba(37, 99, 235, 0.18), transparent 30%),
+                    linear-gradient(180deg, #020617, #050b18 42%, #020617);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+
+                .reveal,
+                .premium-hover,
+                .premium-hover:hover,
+                .section-line {
+                    opacity: 1;
+                    transform: none;
+                    transition: none;
+                }
+            }
+        </style>
+    </head>
+    <body class="font-sans antialiased">
+        <div class="ambient" aria-hidden="true"></div>
+
+        <header class="sticky top-0 z-50 border-b border-white/10 bg-[#020617]/88 backdrop-blur-xl">
+            <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+                <a href="{{ url('/') }}" class="group flex items-center gap-3">
+                    <span class="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-cyan-300/30 bg-white shadow-[0_0_28px_rgba(34,211,238,0.24)] transition group-hover:border-cyan-200/70">
+                        <img src="{{ asset('images/codezorex-logo.png') }}" alt="CodeZorex logo" class="h-full w-full object-contain" loading="eager" decoding="async">
+                    </span>
+                    <span>
+                        <span class="block text-sm font-extrabold text-white sm:text-base">Ayshan Musfik</span>
+                        <span class="mt-1 block text-[11px] font-semibold text-cyan-200/85 sm:text-xs">Founder @ CodeZorex</span>
+                    </span>
+                </a>
+
+                <a href="{{ url('/#projects') }}" class="rounded-lg border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-100 transition hover:border-cyan-200/60 hover:bg-cyan-300/15">
+                    Back to Portfolio
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="mx-auto grid min-h-[82vh] max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+                <div class="reveal">
+                    <p class="inline-flex rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-sm font-bold uppercase tracking-widest text-cyan-200">Completed Project</p>
+                    <h1 class="mt-6 text-4xl font-black leading-tight text-white sm:text-6xl">HHMA Sri Lanka Website</h1>
+                    <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+                        A clean, responsive organization website built with organized content sections, smooth navigation, and a modern user-friendly layout.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <span class="rounded-lg border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-sm font-bold text-emerald-100">Completed</span>
+                        <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-slate-200">Organization Website</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyan-glow reveal rounded-2xl p-6 sm:p-8">
+                    <div class="rounded-xl border border-cyan-200/20 bg-[linear-gradient(135deg,rgba(8,47,73,0.9),rgba(15,23,42,0.72)),linear-gradient(90deg,rgba(34,211,238,0.14)_1px,transparent_1px),linear-gradient(rgba(34,211,238,0.12)_1px,transparent_1px)] bg-[size:auto,24px_24px,24px_24px] p-5">
+                        <div class="rounded-lg border border-white/10 bg-slate-950/60 p-5">
+                            <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Website Preview Placeholder</p>
+                            <div class="mt-5 space-y-3">
+                                <div class="h-10 rounded-lg border border-cyan-200/15 bg-cyan-300/10"></div>
+                                <div class="h-24 rounded-lg border border-white/10 bg-white/5"></div>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="h-20 rounded-lg border border-white/10 bg-white/5"></div>
+                                    <div class="h-20 rounded-lg border border-white/10 bg-white/5"></div>
+                                    <div class="h-20 rounded-lg border border-white/10 bg-white/5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+                <div class="grid gap-6 lg:grid-cols-2">
+                    @foreach ($sections as $section)
+                        <article class="glass-panel premium-hover reveal rounded-2xl p-6 sm:p-8 {{ $loop->first || $loop->last ? 'lg:col-span-2' : '' }}">
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">{{ $section['label'] }}</p>
+                            <h2 class="mt-4 text-2xl font-extrabold text-white sm:text-3xl">{{ $section['title'] }}</h2>
+                            <div class="section-line" aria-hidden="true"></div>
+                            <p class="mt-5 leading-8 text-slate-300">{{ $section['copy'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+
+            <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+                <div class="mb-8 reveal">
+                    <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Key Features</p>
+                    <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Website experience highlights</h2>
+                    <div class="section-line" aria-hidden="true"></div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($features as $feature)
+                        <article class="glass-panel premium-hover reveal rounded-xl p-5">
+                            <div class="mb-4 h-2 w-12 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.6)]"></div>
+                            <h3 class="text-lg font-bold text-white">{{ $feature }}</h3>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+
+            <section class="mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
+                <div class="glass-panel reveal rounded-2xl p-6 sm:p-8">
+                    <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Technologies Used</p>
+                    <h2 class="mt-4 text-3xl font-extrabold text-white">Built with Laravel, Livewire, and Tailwind CSS.</h2>
+                    <div class="section-line" aria-hidden="true"></div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-3">
+                    @foreach ($technologies as $technology)
+                        <article class="glass-panel premium-hover reveal rounded-xl p-5">
+                            <p class="text-xl font-extrabold text-white">{{ $technology }}</p>
+                            <p class="mt-2 text-sm text-slate-400">Used for responsive structure, smooth components, and clean modern UI delivery.</p>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+
+            <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+                <div class="mb-8 reveal">
+                    <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Screenshot Gallery</p>
+                    <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Placeholder cards for future website screenshots.</h2>
+                    <div class="section-line" aria-hidden="true"></div>
+                </div>
+
+                <div class="grid gap-5 md:grid-cols-3">
+                    @foreach (['Homepage Layout', 'Content Sections', 'Mobile Responsive View'] as $shot)
+                        <article class="glass-panel premium-hover reveal rounded-2xl p-4">
+                            <div class="aspect-[16/10] rounded-xl border border-cyan-200/15 bg-[linear-gradient(135deg,rgba(8,47,73,0.85),rgba(15,23,42,0.75)),linear-gradient(90deg,rgba(34,211,238,0.14)_1px,transparent_1px),linear-gradient(rgba(34,211,238,0.12)_1px,transparent_1px)] bg-[size:auto,22px_22px,22px_22px]"></div>
+                            <h3 class="mt-4 font-bold text-white">{{ $shot }}</h3>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+
+            <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+                <div class="glass-panel reveal rounded-2xl p-6 sm:p-8">
+                    <div class="flex flex-col justify-center gap-4 sm:flex-row sm:items-center">
+                        <a href="{{ url('/#projects') }}" class="w-full rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-5 py-3 text-center text-sm font-bold text-cyan-100 transition hover:-translate-y-0.5 hover:border-cyan-200/70 hover:bg-cyan-300/15 sm:w-44">
+                            Back to Portfolio
+                        </a>
+                        <a href="{{ route('projects.jr-marketing-pos-system') }}" class="w-full rounded-lg border border-white/10 bg-white/5 px-5 py-3 text-center text-sm font-bold text-slate-200 transition hover:-translate-y-0.5 hover:border-cyan-200/60 hover:text-cyan-100 sm:w-44">
+                            Next Project
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const revealItems = document.querySelectorAll('.reveal');
+                const sectionLines = document.querySelectorAll('.section-line');
+
+                if ('IntersectionObserver' in window && !reduceMotion) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.12,
+                        rootMargin: '0px 0px -8% 0px',
+                    });
+
+                    revealItems.forEach((item, index) => {
+                        item.style.transitionDelay = `${Math.min(index * 60, 360)}ms`;
+                        observer.observe(item);
+                    });
+
+                    sectionLines.forEach((line) => observer.observe(line));
+                } else {
+                    revealItems.forEach((item) => item.classList.add('is-visible'));
+                    sectionLines.forEach((line) => line.classList.add('is-visible'));
+                }
+            });
+        </script>
+    </body>
+</html>
