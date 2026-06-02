@@ -101,6 +101,12 @@
         ['year' => '2025', 'title' => 'Started Real-World Client Projects', 'description' => 'Worked on practical software projects focused on solving business challenges.'],
         ['year' => '2026', 'title' => 'Full-Stack Development Focus', 'description' => 'Specializing in Laravel, Livewire, UI/UX, and scalable business applications.'],
     ];
+    $achievements = [
+        ['icon' => '🏆', 'title' => 'Founder of CodeZorex', 'description' => 'Built and managing a growing software and digital solutions brand focused on web applications and UI/UX experiences.'],
+        ['icon' => '💻', 'title' => '10+ Projects Built', 'description' => 'Worked on academic, personal, and real-world software projects using modern technologies.'],
+        ['icon' => '🎓', 'title' => 'HND in Software Engineering', 'description' => 'Completed coursework and practical projects focused on software engineering and full-stack development.'],
+        ['icon' => '🚀', 'title' => 'Full-Stack Development Focus', 'description' => 'Specializing in Laravel, Livewire, modern UI/UX, and scalable business applications.'],
+    ];
     $contacts = [
         ['label' => 'Email', 'value' => 'ayshanmusfik@gmail.com', 'url' => 'mailto:ayshanmusfik@gmail.com'],
         ['label' => 'LinkedIn', 'value' => 'linkedin.com/in/ayshan-musfik-876b78296', 'url' => 'https://linkedin.com/in/ayshan-musfik-876b78296'],
@@ -983,6 +989,29 @@
                     </div>
                 </section>
 
+                <section id="achievements" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+                    <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                        <div>
+                            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Achievements</p>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Achievements &amp; Highlights</h2>
+                            <div class="section-neon-line" aria-hidden="true"></div>
+                        </div>
+                        <p class="max-w-xl text-sm leading-6 text-slate-400">Key milestones and accomplishments from my software engineering and development journey.</p>
+                    </div>
+
+                    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+                        @foreach ($achievements as $achievement)
+                            <article class="group glass-panel flex h-full flex-col rounded-xl p-6 transition duration-300 hover:-translate-y-1.5 hover:border-cyan-200/45">
+                                <div class="mb-5 grid h-14 w-14 place-items-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-3xl shadow-[0_0_24px_rgba(34,211,238,0.12)] transition duration-300 group-hover:scale-110 group-hover:border-cyan-200/45 group-hover:shadow-[0_0_26px_rgba(34,211,238,0.22)]">
+                                    <span aria-hidden="true">{{ $achievement['icon'] }}</span>
+                                </div>
+                                <h3 class="text-xl font-extrabold text-white">{{ $achievement['title'] }}</h3>
+                                <p class="mt-4 flex-1 text-sm leading-7 text-slate-400">{{ $achievement['description'] }}</p>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+
                 <section id="skills" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
                     <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
                         <div class="glass-panel rounded-2xl p-6 sm:p-8">
@@ -1277,6 +1306,7 @@
                     'main > section:first-child > div:last-child',
                     '#about',
                     '#experience',
+                    '#achievements article',
                     '#skills article',
                     '#services article',
                     '#projects article',
@@ -1290,6 +1320,7 @@
                     'article',
                     '.glass-panel',
                     '#contact a',
+                    '#achievements article',
                     '#skills article',
                     '#services article',
                     '#projects article',
@@ -1299,7 +1330,7 @@
                     item.classList.add('reveal');
                 });
 
-                document.querySelectorAll('#experience article, #skills article, #services article, #projects article, #contact a').forEach((item, index) => {
+                document.querySelectorAll('#experience article, #achievements article, #skills article, #services article, #projects article, #contact a').forEach((item, index) => {
                     item.style.transitionDelay = reduceMotion ? '0ms' : `${Math.min(index * 70, 420)}ms`;
                 });
 
