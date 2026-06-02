@@ -1,6 +1,16 @@
 @php
     $navLinks = ['About', 'Experience', 'Skills', 'Services', 'Projects', 'Contact'];
     $techStack = ['Laravel', 'Livewire', 'PHP', 'Tailwind CSS', 'JavaScript', 'MySQL', 'GitHub', 'Figma'];
+    $techIcons = [
+        'Laravel' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg',
+        'Livewire' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/livewire/livewire-original.svg',
+        'PHP' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg',
+        'Tailwind CSS' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
+        'JavaScript' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
+        'MySQL' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
+        'GitHub' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg',
+        'Figma' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg',
+    ];
     $stats = [
         ['value' => '10+', 'label' => 'Projects Completed'],
         ['value' => '3+', 'label' => 'Business Systems'],
@@ -172,6 +182,29 @@
                 box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.08), 0 0 22px rgba(34, 211, 238, 0.12);
                 color: #a5f3fc;
                 font-weight: 900;
+            }
+
+            .skill-reel-icon img,
+            .skill-chip-icon img {
+                width: 1.75rem;
+                height: 1.75rem;
+                object-fit: contain;
+                filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.25));
+            }
+
+            .skill-reel-icon img.skill-icon-github,
+            .skill-chip-icon img.skill-icon-github {
+                filter: invert(1) drop-shadow(0 0 10px rgba(103, 232, 249, 0.25));
+            }
+
+            .skill-chip-icon {
+                display: grid;
+                width: 1.85rem;
+                height: 1.85rem;
+                flex: none;
+                place-items: center;
+                border-radius: 0.55rem;
+                background: rgba(34, 211, 238, 0.08);
             }
 
             @keyframes skill-stack-scroll {
@@ -473,8 +506,11 @@
 
                             <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
                                 @foreach ($techStack as $tool)
-                                    <div class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/45 hover:bg-cyan-300/10 hover:text-cyan-100">
-                                        {{ $tool }}
+                                    <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/45 hover:bg-cyan-300/10 hover:text-cyan-100">
+                                        <span class="skill-chip-icon">
+                                            <img src="{{ $techIcons[$tool] }}" alt="{{ $tool }} icon" loading="lazy" decoding="async" class="{{ $tool === 'GitHub' ? 'skill-icon-github' : '' }}">
+                                        </span>
+                                        <span>{{ $tool }}</span>
                                     </div>
                                 @endforeach
                             </div>
@@ -487,7 +523,7 @@
                                         @foreach ($techStack as $tool)
                                             <article class="skill-reel-card">
                                                 <div class="skill-reel-icon">
-                                                    {{ $tool === 'JavaScript' ? 'JS' : ($tool === 'Tailwind CSS' ? 'TW' : substr($tool, 0, 2)) }}
+                                                    <img src="{{ $techIcons[$tool] }}" alt="{{ $tool }} icon" loading="lazy" decoding="async" class="{{ $tool === 'GitHub' ? 'skill-icon-github' : '' }}">
                                                 </div>
                                                 <div>
                                                     <h3 class="text-lg font-extrabold text-white">{{ $tool }}</h3>
@@ -520,7 +556,8 @@
                     <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
                             <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Featured Projects</p>
-                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Ready for future project screenshots.</h2>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Featured Projects</h2>
+                            <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-400">A selection of business systems, web applications, and digital products built with modern technologies.</p>
                         </div>
                         <a href="#contact" class="rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/60 hover:text-cyan-100">Discuss a Build</a>
                     </div>
