@@ -143,8 +143,9 @@
                 overflow: hidden;
                 background: linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(8, 13, 27, 0.62));
                 border: 1px solid rgba(125, 211, 252, 0.16);
-                box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-                backdrop-filter: blur(18px);
+                box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+                backdrop-filter: blur(10px);
+                contain: paint;
             }
 
             .glass-panel::before {
@@ -157,11 +158,17 @@
             }
 
             .cyan-glow {
-                box-shadow: 0 0 32px rgba(34, 211, 238, 0.18), 0 0 80px rgba(37, 99, 235, 0.12);
+                box-shadow: 0 0 22px rgba(34, 211, 238, 0.14), 0 0 48px rgba(37, 99, 235, 0.1);
             }
 
             .ambient-sweep {
-                animation: ambient-sweep 14s ease-in-out infinite alternate;
+                animation: ambient-sweep 18s ease-in-out infinite alternate;
+                animation-play-state: paused;
+                transform: translate3d(0, 0, 0);
+            }
+
+            .ambient-sweep.is-running {
+                animation-play-state: running;
                 will-change: transform, opacity;
             }
 
@@ -337,7 +344,7 @@
                 margin-top: 1rem;
                 border-radius: 999px;
                 background: linear-gradient(90deg, rgba(34, 211, 238, 0.95), rgba(59, 130, 246, 0.9), rgba(103, 232, 249, 0.7));
-                box-shadow: 0 0 14px rgba(34, 211, 238, 0.55), 0 0 28px rgba(59, 130, 246, 0.24);
+                box-shadow: 0 0 10px rgba(34, 211, 238, 0.42), 0 0 18px rgba(59, 130, 246, 0.18);
                 opacity: 0;
                 transform: scaleX(0);
                 transform-origin: left center;
@@ -347,7 +354,8 @@
             .section-neon-line.is-visible {
                 opacity: 1;
                 transform: scaleX(1);
-                animation: neon-line-pulse 2.8s ease-in-out infinite;
+                animation: neon-line-pulse 3s ease-in-out 3;
+                will-change: opacity, transform;
             }
 
             .text-brand-highlight {
@@ -359,12 +367,12 @@
             @keyframes neon-line-pulse {
                 0%, 100% {
                     opacity: 0.55;
-                    box-shadow: 0 0 10px rgba(34, 211, 238, 0.38), 0 0 20px rgba(59, 130, 246, 0.18);
+                    box-shadow: 0 0 8px rgba(34, 211, 238, 0.32), 0 0 16px rgba(59, 130, 246, 0.14);
                 }
 
                 50% {
                     opacity: 1;
-                    box-shadow: 0 0 18px rgba(34, 211, 238, 0.72), 0 0 34px rgba(59, 130, 246, 0.32);
+                    box-shadow: 0 0 14px rgba(34, 211, 238, 0.52), 0 0 24px rgba(59, 130, 246, 0.22);
                 }
             }
 
@@ -384,9 +392,8 @@
                 z-index: 1;
                 pointer-events: none;
                 background:
-                    radial-gradient(circle at 68% 42%, rgba(34, 211, 238, 0.2), transparent 36%),
-                    linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.18), transparent);
-                filter: blur(10px);
+                    radial-gradient(circle at 68% 42%, rgba(34, 211, 238, 0.16), transparent 36%),
+                    linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.14), transparent);
             }
 
             .skill-reel-track {
@@ -398,6 +405,12 @@
                 margin-inline: auto;
                 padding-block: 1rem;
                 animation: skill-stack-scroll 26s linear infinite;
+                animation-play-state: paused;
+                transform: translate3d(0, 0, 0);
+            }
+
+            .skill-reel.is-running .skill-reel-track {
+                animation-play-state: running;
                 will-change: transform;
             }
 
@@ -413,11 +426,12 @@
                 border: 1px solid rgba(125, 211, 252, 0.18);
                 border-radius: 1rem;
                 background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(8, 13, 27, 0.72));
-                box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34), 0 0 28px rgba(34, 211, 238, 0.08);
+                box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3), 0 0 18px rgba(34, 211, 238, 0.07);
                 padding: 1rem;
                 transform: rotate(-2deg);
                 transition: transform 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
-                backdrop-filter: blur(18px);
+                backdrop-filter: blur(8px);
+                contain: paint;
             }
 
             .skill-reel-card:nth-child(2n) {
@@ -432,7 +446,7 @@
 
             .skill-reel-card:hover {
                 border-color: rgba(103, 232, 249, 0.55);
-                box-shadow: 0 0 34px rgba(34, 211, 238, 0.2), 0 20px 52px rgba(0, 0, 0, 0.36);
+                box-shadow: 0 0 22px rgba(34, 211, 238, 0.16), 0 16px 36px rgba(0, 0, 0, 0.32);
                 transform: translateY(-5px) scale(1.035) rotate(0deg);
             }
 
@@ -444,7 +458,7 @@
                 place-items: center;
                 border-radius: 0.85rem;
                 background: rgba(34, 211, 238, 0.1);
-                box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.08), 0 0 22px rgba(34, 211, 238, 0.12);
+                box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.07), 0 0 14px rgba(34, 211, 238, 0.1);
                 color: #a5f3fc;
                 font-weight: 900;
             }
@@ -486,12 +500,12 @@
                 opacity: 0;
                 transform: translateY(28px);
                 transition: opacity 900ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-                will-change: opacity, transform;
             }
 
             .reveal.is-visible {
                 opacity: 1;
                 transform: translateY(0);
+                will-change: auto;
             }
 
             .premium-hover {
@@ -501,7 +515,7 @@
             .premium-hover:hover {
                 transform: translateY(-4px);
                 border-color: rgba(103, 232, 249, 0.45);
-                box-shadow: 0 0 34px rgba(34, 211, 238, 0.16), 0 18px 44px rgba(0, 0, 0, 0.28);
+                box-shadow: 0 0 22px rgba(34, 211, 238, 0.13), 0 14px 32px rgba(0, 0, 0, 0.24);
             }
 
             .cta-premium {
@@ -525,7 +539,7 @@
             .cta-premium:hover {
                 transform: translateY(-2px) scale(1.025);
                 border-color: rgba(103, 232, 249, 0.68);
-                box-shadow: 0 0 30px rgba(34, 211, 238, 0.22), 0 16px 34px rgba(0, 0, 0, 0.24);
+                box-shadow: 0 0 22px rgba(34, 211, 238, 0.18), 0 12px 28px rgba(0, 0, 0, 0.22);
             }
 
             .cta-premium:hover::after {
@@ -542,7 +556,7 @@
                 border-radius: 0.85rem;
                 background: rgba(34, 211, 238, 0.1);
                 color: #a5f3fc;
-                box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.08);
+                box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.07);
             }
 
             .project-shot {
@@ -563,7 +577,7 @@
                 background: rgba(2, 6, 23, 0.82);
                 opacity: 0;
                 visibility: hidden;
-                backdrop-filter: blur(18px);
+                backdrop-filter: blur(8px);
                 transition: opacity 260ms ease, visibility 260ms ease;
             }
 
@@ -579,9 +593,10 @@
                 border: 1px solid rgba(125, 211, 252, 0.2);
                 border-radius: 1.5rem;
                 background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(8, 13, 27, 0.88));
-                box-shadow: 0 0 44px rgba(34, 211, 238, 0.16), 0 28px 90px rgba(0, 0, 0, 0.55);
+                box-shadow: 0 0 26px rgba(34, 211, 238, 0.13), 0 22px 56px rgba(0, 0, 0, 0.48);
                 transform: translateY(18px) scale(0.98);
                 transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: transform;
             }
 
             .project-modal.is-open .project-modal__panel {
@@ -632,8 +647,9 @@
                 height: 68vh;
                 border-radius: 999px;
                 background: rgba(125, 211, 252, 0.12);
-                box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.12);
+                box-shadow: inset 0 0 8px rgba(34, 211, 238, 0.1);
                 pointer-events: none;
+                --scroll-progress: 0;
             }
 
             .scroll-progress__bar {
@@ -641,22 +657,26 @@
                 left: 0;
                 top: 0;
                 width: 100%;
-                height: 0%;
+                height: 100%;
                 border-radius: inherit;
                 background: linear-gradient(to bottom, #67e8f9, #3b82f6);
-                box-shadow: 0 0 18px rgba(34, 211, 238, 0.82), 0 0 34px rgba(59, 130, 246, 0.45);
+                box-shadow: 0 0 12px rgba(34, 211, 238, 0.68), 0 0 22px rgba(59, 130, 246, 0.34);
+                transform: scaleY(var(--scroll-progress));
+                transform-origin: top center;
+                will-change: transform;
             }
 
             .scroll-progress__dot {
                 position: absolute;
                 left: 50%;
-                top: 0%;
+                top: calc(var(--scroll-progress) * 100%);
                 width: 12px;
                 height: 12px;
                 border-radius: 999px;
                 background: #a5f3fc;
-                box-shadow: 0 0 18px rgba(34, 211, 238, 0.95), 0 0 38px rgba(59, 130, 246, 0.7);
+                box-shadow: 0 0 12px rgba(34, 211, 238, 0.82), 0 0 24px rgba(59, 130, 246, 0.52);
                 transform: translate(-50%, -50%);
+                will-change: top;
             }
 
             @media (max-width: 768px) {
@@ -1189,12 +1209,12 @@
 
             document.addEventListener('DOMContentLoaded', () => {
                 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const progressBar = document.getElementById('scrollProgressBar');
-                const progressDot = document.getElementById('scrollProgressDot');
+                const scrollProgress = document.querySelector('.scroll-progress');
                 const projectModal = document.getElementById('projectModal');
                 const projectModalPanel = projectModal?.querySelector('.project-modal__panel');
                 const projectData = window.portfolioProjects || [];
                 let lastFocusedElement = null;
+                let scrollTicking = false;
 
                 const revealSelectors = [
                     'main > section:first-child > div:first-child',
@@ -1329,6 +1349,13 @@
 
                 const revealItems = document.querySelectorAll('.reveal');
                 const sectionLines = document.querySelectorAll('.section-neon-line');
+                const runningAnimationItems = document.querySelectorAll('.skill-reel, .ambient-sweep');
+
+                sectionLines.forEach((line) => {
+                    line.addEventListener('animationend', () => {
+                        line.style.willChange = 'auto';
+                    }, { once: true });
+                });
 
                 if ('IntersectionObserver' in window && !reduceMotion) {
                     const observer = new IntersectionObserver((entries) => {
@@ -1358,28 +1385,48 @@
                     });
 
                     sectionLines.forEach((line) => lineObserver.observe(line));
+
+                    const animationObserver = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            entry.target.classList.toggle('is-running', entry.isIntersecting);
+                        });
+                    }, {
+                        threshold: 0.08,
+                        rootMargin: '120px 0px 120px 0px',
+                    });
+
+                    runningAnimationItems.forEach((item) => animationObserver.observe(item));
                 } else {
                     revealItems.forEach((item) => item.classList.add('is-visible'));
                     sectionLines.forEach((line) => line.classList.add('is-visible'));
+                    runningAnimationItems.forEach((item) => item.classList.add('is-running'));
                 }
 
                 const updateScrollProgress = () => {
                     const scrollTop = window.scrollY || document.documentElement.scrollTop;
                     const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-                    const progress = Math.min(Math.max((scrollTop / maxScroll) * 100, 0), 100);
+                    const progress = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
 
-                    if (progressBar) {
-                        progressBar.style.height = `${progress}%`;
-                    }
-
-                    if (progressDot) {
-                        progressDot.style.top = `${progress}%`;
+                    if (scrollProgress) {
+                        scrollProgress.style.setProperty('--scroll-progress', progress.toFixed(4));
                     }
                 };
 
+                const requestScrollProgressUpdate = () => {
+                    if (scrollTicking) {
+                        return;
+                    }
+
+                    scrollTicking = true;
+                    window.requestAnimationFrame(() => {
+                        updateScrollProgress();
+                        scrollTicking = false;
+                    });
+                };
+
                 updateScrollProgress();
-                window.addEventListener('scroll', updateScrollProgress, { passive: true });
-                window.addEventListener('resize', updateScrollProgress);
+                window.addEventListener('scroll', requestScrollProgressUpdate, { passive: true });
+                window.addEventListener('resize', requestScrollProgressUpdate);
             });
         </script>
     </body>
