@@ -556,8 +556,7 @@
                     <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
                             <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Featured Projects</p>
-                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Featured Projects</h2>
-                            <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-400">A selection of business systems, web applications, and digital products built with modern technologies.</p>
+                            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Ready for future project screenshots.</h2>
                         </div>
                         <a href="#contact" class="rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/60 hover:text-cyan-100">Discuss a Build</a>
                     </div>
