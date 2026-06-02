@@ -574,10 +574,9 @@
                 display: grid;
                 place-items: center;
                 padding: 1.25rem;
-                background: rgba(2, 6, 23, 0.82);
+                background: rgba(2, 6, 23, 0.9);
                 opacity: 0;
                 visibility: hidden;
-                backdrop-filter: blur(8px);
                 transition: opacity 260ms ease, visibility 260ms ease;
             }
 
@@ -592,11 +591,12 @@
                 overflow: hidden;
                 border: 1px solid rgba(125, 211, 252, 0.2);
                 border-radius: 1.5rem;
-                background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(8, 13, 27, 0.88));
-                box-shadow: 0 0 26px rgba(34, 211, 238, 0.13), 0 22px 56px rgba(0, 0, 0, 0.48);
+                background: rgba(8, 13, 27, 0.96);
+                box-shadow: 0 0 18px rgba(34, 211, 238, 0.1), 0 16px 38px rgba(0, 0, 0, 0.42);
                 transform: translateY(18px) scale(0.98);
                 transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
                 will-change: transform;
+                contain: layout paint style;
             }
 
             .project-modal.is-open .project-modal__panel {
@@ -606,7 +606,10 @@
             .project-modal__body {
                 max-height: min(86vh, 56rem);
                 overflow-y: auto;
+                overscroll-behavior: contain;
                 padding: clamp(1.25rem, 3vw, 2rem);
+                scrollbar-gutter: stable;
+                -webkit-overflow-scrolling: touch;
             }
 
             .project-modal__close {
@@ -632,10 +635,41 @@
                 border-radius: 1rem;
                 background: rgba(255, 255, 255, 0.045);
                 padding: 1rem;
+                box-shadow: none;
+                contain: paint;
             }
 
             body.modal-open {
                 overflow: hidden;
+            }
+
+            body.modal-open .ambient-sweep,
+            body.modal-open .skill-reel-track,
+            body.modal-open .section-neon-line {
+                animation-play-state: paused !important;
+                will-change: auto !important;
+            }
+
+            body.modal-open .ambient-sweep {
+                opacity: 0.28;
+            }
+
+            body.modal-open .glass-panel::before {
+                opacity: 0.14;
+            }
+
+            body.modal-open main .premium-hover,
+            body.modal-open main .project-shot {
+                transition: none;
+            }
+
+            body.modal-open main .premium-hover:hover {
+                box-shadow: inherit;
+                transform: none;
+            }
+
+            body.modal-open .scroll-progress {
+                opacity: 0;
             }
 
             .scroll-progress {
@@ -1215,6 +1249,28 @@
                 const projectData = window.portfolioProjects || [];
                 let lastFocusedElement = null;
                 let scrollTicking = false;
+                let pageScrollListenersActive = false;
+                let requestScrollProgressUpdate = () => {};
+
+                const pausePageScrollListeners = () => {
+                    if (!pageScrollListenersActive) {
+                        return;
+                    }
+
+                    window.removeEventListener('scroll', requestScrollProgressUpdate);
+                    window.removeEventListener('resize', requestScrollProgressUpdate);
+                    pageScrollListenersActive = false;
+                };
+
+                const resumePageScrollListeners = () => {
+                    if (pageScrollListenersActive) {
+                        return;
+                    }
+
+                    window.addEventListener('scroll', requestScrollProgressUpdate, { passive: true });
+                    window.addEventListener('resize', requestScrollProgressUpdate);
+                    pageScrollListenersActive = true;
+                };
 
                 const revealSelectors = [
                     'main > section:first-child > div:first-child',
@@ -1310,6 +1366,7 @@
                     projectModal.classList.add('is-open');
                     projectModal.setAttribute('aria-hidden', 'false');
                     document.body.classList.add('modal-open');
+                    pausePageScrollListeners();
                     projectModal.querySelector('[data-modal-close]')?.focus();
                 };
 
@@ -1321,6 +1378,8 @@
                     projectModal.classList.remove('is-open');
                     projectModal.setAttribute('aria-hidden', 'true');
                     document.body.classList.remove('modal-open');
+                    resumePageScrollListeners();
+                    requestScrollProgressUpdate();
                     lastFocusedElement?.focus?.();
                 };
 
@@ -1412,7 +1471,11 @@
                     }
                 };
 
-                const requestScrollProgressUpdate = () => {
+                requestScrollProgressUpdate = () => {
+                    if (document.body.classList.contains('modal-open')) {
+                        return;
+                    }
+
                     if (scrollTicking) {
                         return;
                     }
@@ -1425,8 +1488,7 @@
                 };
 
                 updateScrollProgress();
-                window.addEventListener('scroll', requestScrollProgressUpdate, { passive: true });
-                window.addEventListener('resize', requestScrollProgressUpdate);
+                resumePageScrollListeners();
             });
         </script>
     </body>
